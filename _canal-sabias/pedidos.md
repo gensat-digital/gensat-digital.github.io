@@ -6,7 +6,7 @@
 | 🦣 Mamut | @RamonPerez-gk6to | Short del tardígrado | Aprobado (versión dibujada por código), sale sábado 28 |
 | 🦃 Pavo | @MariaGarcia-jw5jq y @constanzadeleon9235 (lo pidieron 2) | Short del tiburón | Hecho, viernes 27 (falta aprobación) |
 
-| 🐄 Vaca | @MariaGarcia-jw5jq | Short del mamut | Hecho, domingo 29 (falta aprobación) |
+| 🐄 Vaca | @MariaGarcia-jw5jq | Short del mamut | Aprobado, sale domingo 29 |
 
 ## Hechos
 | Pedido | Quién lo pidió | Video | Fecha |
