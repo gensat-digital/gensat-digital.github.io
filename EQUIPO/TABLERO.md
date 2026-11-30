@@ -10,11 +10,11 @@
 | 2026-11-26 | Canal ¿Sabías Que? | GENSAT · Canal ¿Sabías Que? | En curso |
 
 ## Pendientes
+Este repo es público y se publica en la web, así que aquí no van nombres ni datos de clientes. Los pendientes de clientes se llevan en el proyecto GENSAT LLC.
+
 | Fecha | Tarea | Estado |
 |---|---|---|
-| 2026-11-21 | Saulo/AG: probar la página de inspección de subcontratistas | Pendiente |
-| 2026-11-21 | Willians: esperar sus comentarios del demo | Esperando cliente |
-| 2026-12-07 | Andrea: cambiar ManyChat al plan de $17 antes del 8 de dic. | Recordatorio programado |
+| — | (vacío) | — |
 
 ## Hecho
 | Fecha | Tarea |
