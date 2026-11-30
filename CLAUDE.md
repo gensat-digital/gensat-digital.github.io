@@ -17,3 +17,14 @@ Web de GENSAT LLC, publicada con GitHub Pages desde la rama `main`. Todo lo que 
 2. Revisar con las reglas de interfaz de Vercel (github.com/vercel-labs/web-interface-guidelines): foco visible y uso con teclado, íconos decorativos con `aria-hidden`, imágenes con `width`/`height`, `prefers-reduced-motion` respetado, animaciones que no se repiten sin fin, botones de al menos 44 px en el teléfono, sin `transition: all`.
 3. Confirmar que el logo quedó idéntico.
 4. Español e inglés completos.
+
+## Cómo se organiza el trabajo (igual que el proyecto GENSAT LLC)
+- Responder siempre en español, claro y sencillo.
+- Al empezar, leer `EQUIPO/TABLERO.md` y `EQUIPO/DECISIONES.md`. Al terminar, actualizarlos (lo más nuevo arriba).
+- Nombre de las sesiones: `GENSAT · <tema>` (por ejemplo `GENSAT · Web`, `GENSAT · Cliente Andrea`).
+- Agentes de este repo (`.claude/agents/`), los mismos del proyecto GENSAT LLC que tocan código:
+  - `desarrollo-web`: hace los cambios en el sitio y los demos.
+  - `calidad`: corre la lista de revisión de arriba antes de pedir publicar.
+  - `contenido-marketing`: reels y textos (rama `videos`, según `LEEME.md` y `temas.md`).
+  - `seguridad-privacidad`: revisa que no haya contraseñas, claves, datos reales, Nutrix ni datos cruzados entre clientes.
+- Nunca escribir contraseñas ni códigos. Nada se envía, publica, compra, paga ni borra sin la orden de Yeison. Preferir archivar antes que borrar.
