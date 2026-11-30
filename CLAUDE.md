@@ -28,3 +28,11 @@ Web de GENSAT LLC, publicada con GitHub Pages desde la rama `main`. Todo lo que 
   - `contenido-marketing`: reels y textos (rama `videos`, según `LEEME.md` y `temas.md`).
   - `seguridad-privacidad`: revisa que no haya contraseñas, claves, datos reales, Nutrix ni datos cruzados entre clientes.
 - Nunca escribir contraseñas ni códigos. Nada se envía, publica, compra, paga ni borra sin la orden de Yeison. Preferir archivar antes que borrar.
+
+## Referencias de diseño
+- Antes de diseñar una página o demo, pedir a Yeison una captura de referencia de Godly (godly.design) o Landbook (land-book.com), o proponer 2-3 referencias del mismo sector.
+- Copiar ritmo, tipografía, espaciado y paleta; nunca textos, imágenes ni logos de la referencia.
+- Tipografías: solo con licencia libre (Google Fonts). Para identificar la letra de una marca: fontinlogo.com, y usar la alternativa libre más parecida.
+- Prompts de Motion Sites (motionsites.ai): solo los gratis. No comprar nada. El conector de 60fps (de pago) no se usa.
+- Animaciones: suaves, con `prefers-reduced-motion`, sin bajar el rendimiento en teléfono. Nada de 3D pesado salvo que Yeison lo pida.
+- No cambiar el logo de GENSAT.
