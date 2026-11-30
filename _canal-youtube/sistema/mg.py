@@ -287,3 +287,52 @@ def tf_contacto(im,lt,t,acc):
 SCENES.update({"bnpl_hook":bnpl_hook,"bnpl_split":bnpl_split,"bnpl_fee":bnpl_fee,"bnpl_varios":bnpl_varios,"bnpl_ok":bnpl_ok,"bnpl_cta":cta_bubbles(["SÍ","NO"]),
  "tc_hook":tc_hook,"tc_ahorro":tc_ahorro,"tc_interes":tc_interes,"tc_meses":tc_meses,"tc_ok":tc_ok,"tc_cta":cta_bubbles(["Comenta"]),
  "tf_hook":tf_hook,"tf_precio":tf_precio,"tf_url":tf_url,"tf_pago":tf_pago,"tf_contacto":tf_contacto,"tf_cta":cta_bubbles(["1","2","3","4"])})
+
+# ---------- Cyber Monday: 3 cosas antes de pagar ----------
+def check(d,x,y,r,ok=True):
+    d.ellipse([x-r,y-r,x+r,y+r],fill=(46,204,113) if ok else RED,outline=INK,width=5)
+    if ok: d.line([(x-r*0.45,y),(x-r*0.1,y+r*0.35),(x+r*0.5,y-r*0.35)],fill=INK,width=int(r*0.22),joint="curve")
+    else: d.line([(x-r*0.4,y-r*0.4),(x+r*0.4,y+r*0.4)],fill=INK,width=int(r*0.22)); d.line([(x+r*0.4,y-r*0.4),(x-r*0.4,y+r*0.4)],fill=INK,width=int(r*0.22))
+def cm_hook(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,980
+    browser(d,130,620,950,1320,"tienda.com/checkout")
+    ctext(d,540,760,"CYBER MONDAY",F(FBL,70),INK)
+    for k,txt in enumerate(["Precio total","Devoluciones","Cómo pagas"]):
+        a=ease((lt-0.6-k*0.4)/0.4)
+        if a<=0: continue
+        y=890+k*120; d.rounded_rectangle([200,y-45,880,y+45],22,fill=(240,242,246))
+        d.rounded_rectangle([225,y-25,275,y+25],8,outline=INK,width=4); d.text((310,y),txt,font=F(FB,44),fill=INK,anchor="lm")
+def cm_total(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); x0,x1=230,850
+    d.rectangle([x0,620,x1,1260],fill=WH)
+    for k in range(13): d.polygon([(x0+k*48,1260),(x0+24+k*48,1290),(x0+48+k*48,1260)],fill=WH)
+    rows=[("Producto","$50.00",0.2,INK),("Envío","$8.00",1.0,RED),("Impuesto (7%)","$3.50",1.8,RED)]
+    y=700
+    for name,val,t0,col in rows:
+        if lt>t0: d.text((x0+40,y),name,font=F(FB,46),fill=INK,anchor="lm"); d.text((x1-40,y),val,font=F(FBL,48),fill=col,anchor="rm")
+        y+=110
+    if lt>2.6:
+        d.line([(x0+40,y-30),(x1-40,y-30)],fill=GR,width=4)
+        tot=50+11.5*ease((lt-2.6)/0.8); d.text((x0+40,y+30),"Total",font=F(FBL,54),fill=INK,anchor="lm"); d.text((x1-40,y+30),f"${tot:.2f}",font=F(FBL,60),fill=RED,anchor="rm")
+    if lt>3.6: stamp(d,540,1400,"+23% MÁS",(lt-3.6)/0.3,RED,64)
+def cm_devol(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA")
+    for k,(txt,ok) in enumerate([("Devolución gratis 30 días",True),("Venta final: sin devolución",False)]):
+        a=ease((lt-0.3-k*0.7)/0.5)
+        if a<=0: continue
+        y=lerp(1500,820+k*300,a); d.rounded_rectangle([140,y-110,940,y+110],30,fill=CARD2,outline=(46,204,113) if ok else RED,width=6)
+        box(d,250,y,1.2,(200,150,90)); d.text((340,y),txt,font=F(FB,44),fill=WH,anchor="lm")
+        check(d,860,y-70,40,ok)
+def cm_tarjeta(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA")
+    for k,(lab,col,ok) in enumerate([("Crédito",acc,True),("Débito",(120,170,230),False)]):
+        x=300+k*480; y=900; a=ease((lt-0.2-k*0.3)/0.5)
+        if a<=0: continue
+        d.rounded_rectangle([x-200,y-130,x+200,y+130],24,fill=col,outline=INK,width=6); d.rounded_rectangle([x-150,y-60,x-80,y-10],10,fill=YEL)
+        ctext(d,x,y+70,lab,F(FBL,52),INK)
+    if lt>1.4:
+        a=back((lt-1.4)/0.4); s=min(a,1.1); x,y=300,1220
+        d.polygon([(x,y-110*s),(x+95*s,y-70*s),(x+80*s,y+60*s),(x,y+120*s),(x-80*s,y+60*s),(x-95*s,y-70*s)],fill=(46,204,113),outline=INK)
+        check(d,x,y,40*s,True); ctext(d,x,y+180,"Puedes disputar",F(FB,40),WH); ctext(d,x,y+230,"el cargo",F(FB,40),WH)
+    if lt>2.2: ctext(d,780,1240,"Menos protección",F(FB,40),(255,190,190))
+SCENES.update({"cm_hook":cm_hook,"cm_total":cm_total,"cm_devol":cm_devol,"cm_tarjeta":cm_tarjeta,"cm_cta":cta_bubbles(["1","2","3"])})
