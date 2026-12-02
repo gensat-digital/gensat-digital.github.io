@@ -8,6 +8,8 @@
 
 | 🐄 Vaca | @MariaGarcia-jw5jq | Short del mamut | Aprobado, sale domingo 29 |
 
+| 🦖 Dinosaurios | @MariaGarcia-jw5jq | Short de Mark Twain | Hecho, miércoles 2 dic (falta aprobación) |
+
 ## Hechos
 | Pedido | Quién lo pidió | Video | Fecha |
 |---|---|---|---|
