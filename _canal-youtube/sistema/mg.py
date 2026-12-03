@@ -336,3 +336,64 @@ def cm_tarjeta(im,lt,t,acc):
         check(d,x,y,40*s,True); ctext(d,x,y+180,"Puedes disputar",F(FB,40),WH); ctext(d,x,y+230,"el cargo",F(FB,40),WH)
     if lt>2.2: ctext(d,780,1240,"Menos protección",F(FB,40),(255,190,190))
 SCENES.update({"cm_hook":cm_hook,"cm_total":cm_total,"cm_devol":cm_devol,"cm_tarjeta":cm_tarjeta,"cm_cta":cta_bubbles(["1","2","3"])})
+
+# ---------- Diciembre sin deudas ----------
+def dec_hook(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); calendar(d,540,960,1.2,{k:RED for k in range(min(24,int(lt*10)))},RED,"Diciembre")
+    if lt>1.0:
+        a=back((lt-1.0)/0.4); s=min(a,1.1); cx,cy=820,1250
+        d.rounded_rectangle([cx-170*s,cy-90*s,cx+170*s,cy+90*s],24,fill=(60,20,20),outline=RED,width=6); ctext(d,cx,cy,"Deuda: $1,250",F(FBL,44*s),(255,200,200))
+def dec_lista(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); d.rectangle([250,600,830,1350],fill=WH)
+    items=[("Mamá",80),("Papá",60),("Niños",150),("Amigos",60)]
+    for k,(n,v) in enumerate(items):
+        if lt>0.3+k*0.45: y=690+k*110; d.text((300,y),n,font=F(FB,48),fill=INK,anchor="lm"); d.text((780,y),f"${v}",font=F(FBL,50),fill=INK,anchor="rm")
+    if lt>2.2:
+        d.line([(300,1130),(780,1130)],fill=GR,width=4); d.text((300,1200),"Tope",font=F(FBL,54),fill=INK,anchor="lm"); d.text((780,1200),"$350",font=F(FBL,58),fill=(30,140,80),anchor="rm")
+        stamp(d,540,1440,"ANTES DE COMPRAR",(lt-2.4)/0.3,acc,48)
+def dec_efectivo(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA")
+    for k in range(3):
+        a=ease((lt-0.2-k*0.3)/0.5)
+        if a>0: d.rounded_rectangle([360-k*20,lerp(1300,760+k*30,a),720-k*20,lerp(1480,940+k*30,a)],16,fill=(46,160,90),outline=INK,width=5); ctext(d,540-k*20,lerp(1390,850+k*30,a),"$",F(FBL,70),INK)
+    if lt>1.4:
+        d.rounded_rectangle([200,1100,880,1240],30,fill=CARD2,outline=acc,width=6); ctext(d,540,1170,"Se acaba = se acabó",F(FB,52),WH)
+def dec_planes(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA")
+    for k,(txt,price) in enumerate([("Amigo secreto","1 regalo"),("Regalos hechos en casa","casi $0"),("Experiencias juntos","tiempo")]):
+        a=ease((lt-0.2-k*0.5)/0.4)
+        if a<=0: continue
+        y=lerp(1500,720+k*190,a); d.rounded_rectangle([130,y-75,950,y+75],30,fill=CARD2,outline=(70,78,92),width=5)
+        d.text((170,y),txt,font=F(FB,42),fill=WH,anchor="lm"); d.text((910,y),price,font=F(FBL,42),fill=acc,anchor="rm")
+def dec_enero(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); calendar(d,540,900,1.1,{},(120,170,230),"Enero")
+    a=back((lt-0.6)/0.4)
+    if a>0.02: s=min(a,1.1); d.rounded_rectangle([540-260*s,1220-70*s,540+260*s,1220+70*s],30,fill=acc,outline=INK,width=6); ctext(d,540,1220,"Deuda: $0",F(FBL,60*s),INK)
+SCENES.update({"dec_hook":dec_hook,"dec_lista":dec_lista,"dec_efectivo":dec_efectivo,"dec_planes":dec_planes,"dec_enero":dec_enero,"dec_cta":cta_bubbles(["1","2","3"])})
+# ---------- Estafa del paquete ----------
+def pq_hook(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,1000; phone(d,cx,cy,520,860,acc)
+    a=back((lt-0.4)/0.4)
+    if a>0.02:
+        s=min(a,1.05); d.rounded_rectangle([cx-215*s,cy-300*s,cx+215*s,cy-60*s],26,fill=WH)
+        d.text((cx-190*s,cy-260*s),"Mensaje · ahora",font=F(FB,26*s),fill=GR,anchor="lm")
+        for j,l in enumerate(["Tu paquete no pudo","entregarse. Paga $1.99","de envío aquí:"]): d.text((cx-190*s,cy-210*s+j*42*s),l,font=F(FB,32*s),fill=INK,anchor="lm")
+        d.text((cx-190*s,cy-85*s),"envios-paquete.co/pago",font=F(FB,30*s),fill=(40,90,220),anchor="lm")
+    box(d,cx,cy+180,2.0,(200,150,90))
+def pq_link(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); browser(d,110,640,970,1100,"envios-paquete.co/pago",RED)
+    ctext(d,540,800,"Pagar $1.99",F(FBL,64),INK)
+    for k,lab in enumerate(["Número de tarjeta","Fecha · CVV"]): d.rounded_rectangle([200,880+k*90,880,950+k*90],16,fill=(235,238,242),outline=GR,width=3); d.text((230,915+k*90),lab,font=F(FB,32),fill=GR,anchor="lm")
+    if lt>1.2: stamp(d,540,1300,"¡ROBAN TU TARJETA!",(lt-1.2)/0.3,RED,52)
+def pq_senales(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA")
+    for k,txt in enumerate(["Te piden pagar poquito","Link raro (.co, .top, letras)","Prisa: \"hoy o se devuelve\""]):
+        a=ease((lt-0.2-k*0.6)/0.4)
+        if a<=0: continue
+        y=lerp(1500,740+k*190,a); d.rounded_rectangle([130,y-75,950,y+75],30,fill=(60,20,20),outline=RED,width=5)
+        flag(d,200,y+30,0.8); d.text((280,y),txt,font=F(FB,42),fill=(255,220,220),anchor="lm")
+def pq_ok(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,1000; phone(d,cx,cy,460,760,acc)
+    ctext(d,cx,cy-200,"App oficial",F(FB,46),WH); box(d,cx,cy-40,1.6,(200,150,90)); ctext(d,cx,cy+130,"Rastrea aquí",F(FBL,48),acc)
+    if lt>1.0: stamp(d,cx,cy+400,"NO TOQUES EL LINK",(lt-1.0)/0.3,acc,46)
+SCENES.update({"pq_hook":pq_hook,"pq_link":pq_link,"pq_senales":pq_senales,"pq_ok":pq_ok,"pq_cta":cta_bubbles(["SÍ","NO"])})
