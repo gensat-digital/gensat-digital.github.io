@@ -5,7 +5,7 @@ W,H,FPS=1080,1920,30
 FR="/home/user/canal-sabias/fonts/Fredoka.ttf"; OUT=(40,30,80)
 _F={}
 def F(s,w="Bold"):
-    k=(int(s),w)
+    s=max(8,s); k=(int(s),w)
     if k not in _F: f=ImageFont.truetype(FR,int(s)); f.set_variation_by_name(w); _F[k]=f
     return _F[k]
 def ease(x): x=max(0,min(1,x)); return 1-(1-x)**3
