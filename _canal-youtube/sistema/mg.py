@@ -397,3 +397,45 @@ def pq_ok(im,lt,t,acc):
     ctext(d,cx,cy-200,"App oficial",F(FB,46),WH); box(d,cx,cy-40,1.6,(200,150,90)); ctext(d,cx,cy+130,"Rastrea aquí",F(FBL,48),acc)
     if lt>1.0: stamp(d,cx,cy+400,"NO TOQUES EL LINK",(lt-1.0)/0.3,acc,46)
 SCENES.update({"pq_hook":pq_hook,"pq_link":pq_link,"pq_senales":pq_senales,"pq_ok":pq_ok,"pq_cta":cta_bubbles(["SÍ","NO"])})
+# ---------- Pago mínimo de la tarjeta ----------
+def gift(d,x,y,s,col):
+    d.rounded_rectangle([x-60*s,y-50*s,x+60*s,y+60*s],10,fill=col,outline=INK,width=5)
+    d.rectangle([x-12*s,y-50*s,x+12*s,y+60*s],fill=YEL); d.rectangle([x-60*s,y-10*s,x+60*s,y+10*s],fill=YEL)
+    d.ellipse([x-40*s,y-85*s,x-2*s,y-50*s],outline=YEL,width=int(8*s)); d.ellipse([x+2*s,y-85*s,x+40*s,y-50*s],outline=YEL,width=int(8*s))
+def ccard(d,x,y,s,acc):
+    d.rounded_rectangle([x-200*s,y-125*s,x+200*s,y+125*s],int(24*s),fill=acc,outline=INK,width=6)
+    d.rounded_rectangle([x-150*s,y-60*s,x-80*s,y-10*s],8,fill=YEL); d.text((x-150*s,y+60*s),"**** 4821",font=F(FB,36*s),fill=INK,anchor="lm")
+def mp_hook(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA")
+    for k,col in enumerate([(231,76,60),(120,170,230),(155,89,182)]):
+        a=back((lt-0.1-k*0.2)/0.4)
+        if a>0.02: gift(d,330+k*210,780,min(a,1.1),col)
+    ccard(d,540,1080,1.0,acc)
+    if lt>1.3:
+        yr=2027+min(3,int((lt-1.3)*2.2)); s=min(1.1,back((lt-1.3)/0.3))
+        d.rounded_rectangle([540-230*s,1300,540+230*s,1300+150*s],30,fill=(60,20,20),outline=RED,width=6)
+        ctext(d,540,1300+75*s,f"Hasta {yr}",F(FBL,64*s),(255,200,200))
+def mp_35(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); ctext(d,540,640,"Tarjeta al 24% · pagas $35/mes",F(FB,44),GR)
+    k=ease(lt/3.2); n=int(43*k)
+    d.rounded_rectangle([130,760,950,840],40,fill=CARD2); d.rounded_rectangle([130,760,130+820*k,840],40,fill=RED)
+    ctext(d,540,920,f"{n} meses",F(FBL,80),WH)
+    ctext(d,540,1010,"≈ 3 años y medio" if k>0.95 else "",F(FB,46),GR)
+    ctext(d,540,1180,f"Intereses: ${int(498*k)}",F(FBL,86),RED)
+    if lt>3.3: stamp(d,540,1400,"SOLO INTERESES",(lt-3.3)/0.3,RED,50)
+def mp_100(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); ctext(d,540,640,"Intereses que pagas",F(FB,48),GR)
+    for k,(name,v,col,lab,mes) in enumerate([("$35/mes",498,RED,"$498","43 meses"),("$100/mes",127,acc,"$127","12 meses")]):
+        a=ease((lt-0.2-k*0.6)/0.9); x=340+k*400; h=650*v/498*a
+        d.rounded_rectangle([x-100,1400-h,x+100,1400],20,fill=col); ctext(d,x,1450,name,F(FB,42),WH); ctext(d,x,1510,mes,F(FB,36),GR)
+        if a>0.2: ctext(d,x,1400-h-60,lab,F(FBL,66),col)
+def mp_full(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); x,y0,y1=540,620,1300
+    d.rectangle([300,y0,780,y1],fill=WH)
+    d.text((340,y0+60),"Estado de cuenta",font=F(FB,40),fill=INK)
+    d.text((340,y0+170),"Saldo",font=F(FB,40),fill=INK); d.text((740,y0+170),"$1,000",font=F(FBL,44),fill=INK,anchor="ra")
+    d.text((340,y0+260),"Mínimo",font=F(FB,40),fill=GR); d.text((740,y0+260),"$35",font=F(FBL,44),fill=GR,anchor="ra")
+    a=ease((lt-0.5)/0.5)
+    if a>0: d.rounded_rectangle([330,y0+360,750,y0+460],20,outline=acc,width=8); d.text((350,y0+410),"Pagas todo",font=F(FBL,42),fill=(30,140,80),anchor="lm"); check(d,710,y0+410,32)
+    if lt>1.3: s=min(1.1,back((lt-1.3)/0.4)); ctext(d,540,1450,"Intereses: $0",F(FBL,90*s),acc)
+SCENES.update({"mp_hook":mp_hook,"mp_35":mp_35,"mp_100":mp_100,"mp_full":mp_full,"mp_cta":cta_bubbles(["$35","$100","TODO"])})

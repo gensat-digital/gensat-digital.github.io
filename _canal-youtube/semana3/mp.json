@@ -1,0 +1,7 @@
+{"tag":"DINERO EN USA · EN ESPAÑOL","handle":"@PlataClaraUSA1","accent":[46,204,113],
+"scenes":[
+{"say":"Si pagas mil dólares de regalos con tarjeta y solo das treinta y cinco al mes, terminas de pagar en el dos mil treinta.","num":"$1,000","text":"en regalos con tarjeta","visual":"mp_hook"},
+{"say":"Con una tarjeta al veinticuatro por ciento, tardas cuarenta y tres meses, y pagas casi quinientos dólares solo de intereses.","text":"Pagando $35 al mes","visual":"mp_35"},
+{"say":"Si pagas cien al mes, terminas en un año, y pagas unos ciento veintisiete.","text":"Pagando $100 al mes","visual":"mp_100"},
+{"say":"Y si pagas el saldo completo cuando llega el estado de cuenta, pagas cero de intereses.","text":"Pagando todo","visual":"mp_full"},
+{"say":"¿Tú cuánto pagas? Comenta: treinta y cinco, cien o todo. Suscríbete y compártelo con tu familia.","text":"¿Cuánto pagas tú?","visual":"mp_cta"}]}
