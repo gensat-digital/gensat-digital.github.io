@@ -1,0 +1,7 @@
+{"tag":"DINERO EN USA · EN ESPAÑOL","handle":"@PlataClaraUSA1","accent":[46,204,113],
+"scenes":[
+{"say":"Cuidado con esta alerta de tu banco. Es falsa, y con estafas así la gente reportó perder casi mil millones de dólares en un año.","num":"$1,000","text":"MILLONES perdidos con falsos bancos y empresas","visual":"bk_hook"},
+{"say":"Te llama el supuesto departamento de fraude, y te dice que tu cuenta está en peligro.","text":"La llamada","visual":"bk_llamada"},
+{"say":"Te pide pasar tu dinero a una cuenta segura para protegerlo. Esa cuenta es del estafador.","text":"La trampa","visual":"bk_cuenta"},
+{"say":"Ningún banco te pide mover tu dinero para protegerlo. Cuelga, y llama tú al número que está detrás de tu tarjeta.","text":"La regla","visual":"bk_regla"},
+{"say":"¿Te ha llegado una alerta así? Comenta sí o no. Suscríbete y compártelo con tu familia.","text":"¿Te ha pasado?","visual":"bk_cta"}]}

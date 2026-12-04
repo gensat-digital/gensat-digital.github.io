@@ -498,3 +498,65 @@ def gc_pago(im,lt,t,acc):
     for j,l in enumerate(["Debes una multa.","Paga HOY con tarjetas","de regalo de $500"]): d.text((cx-190,cy-210+j*55),l,font=F(FB,34),fill=INK,anchor="lm")
     if lt>1.0: stamp(d,cx,cy+180,"¡ES ESTAFA!",(lt-1.0)/0.3,RED,64)
 SCENES.update({"gc_hook":gc_hook,"gc_empaque":gc_empaque,"gc_recibo":gc_recibo,"gc_pago":gc_pago,"gc_cta":cta_bubbles(["1","2","3"])})
+# ---------- Falso departamento de fraude del banco ----------
+def alert_card(d,cx,cy,s,lines,col=RED):
+    d.rounded_rectangle([cx-230*s,cy-130*s,cx+230*s,cy+130*s],26,fill=WH,outline=col,width=8)
+    d.ellipse([cx-200*s,cy-100*s,cx-120*s,cy-20*s],fill=col); ctext(d,cx-160*s,cy-60*s,"!",F(FBL,60*s),WH)
+    for j,l in enumerate(lines): d.text((cx-100*s,cy-80*s+j*55*s),l,font=F(FBL if j==0 else FB,(32 if j==0 else 30)*s),fill=RED if j==0 else INK,anchor="lm")
+def bk_hook(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,1020; phone(d,cx,cy,520,860,acc)
+    p=1+0.04*math.sin(t*10); alert_card(d,cx,cy-150,0.92*p,["ALERTA DE FRAUDE","Cargo sospechoso","de $1,200"])
+    for k in range(int(min(lt,2)*6)):
+        a=k*0.9; coin(d,cx+300*math.cos(a+t),cy+250+120*math.sin(a+t),40,"$",YEL)
+    if lt>0.6: stamp(d,cx,cy+260,"ES FALSA",(lt-0.6)/0.3,RED,64)
+def bk_llamada(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,1000; phone(d,cx,cy,520,860,acc)
+    ctext(d,cx,cy-280,"Llamada entrante",F(FB,40),GR); ctext(d,cx,cy-200,"\"Depto. de fraude\"",F(FBL,50),WH)
+    r=70+8*math.sin(t*8); d.ellipse([cx-r,cy-40-r,cx+r,cy-40+r],fill=acc)
+    if lt>0.8:
+        a=min(1.05,back((lt-0.8)/0.4)); d.rounded_rectangle([cx-240*a,cy+90,cx+240*a,cy+300],30,fill=WH,outline=INK,width=5)
+        for j,l in enumerate(["Tu cuenta está en","peligro. Actúa YA."]): ctext(d,cx,cy+150+j*60,l,F(FB,38*a),INK)
+def bk_cuenta(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA")
+    d.rounded_rectangle([110,650,450,950],30,fill=CARD2,outline=acc,width=6); ctext(d,280,730,"Tu cuenta",F(FB,40),WH); ctext(d,280,840,"$"+str(max(0,5000-int(5000*ease((lt-0.4)/1.4)))),F(FBL,56),acc)
+    d.rounded_rectangle([630,650,970,950],30,fill=(60,20,20),outline=RED,width=6); ctext(d,800,710,"\"Cuenta",F(FB,40),WH); ctext(d,800,760,"segura\"",F(FB,40),WH); ctext(d,800,860,"$"+str(int(5000*ease((lt-0.4)/1.4))),F(FBL,56),RED)
+    for k in range(4):
+        a=((lt*1.2+k*0.25)%1)
+        if 0.4<lt<1.9: coin(d,lerp(450,630,a),800-80*math.sin(a*math.pi),36,"$",YEL)
+    if lt>1.9: stamp(d,540,1150,"ES DEL ESTAFADOR",(lt-1.9)/0.3,RED,56)
+def bk_regla(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); x,y=540,900
+    d.rounded_rectangle([x-420,y-260,x+420,y+260],40,fill=CARD2,outline=acc,width=8)
+    ctext(d,x,y-150,"Ningún banco te pide",F(FBL,58),WH); ctext(d,x,y-70,"mover tu dinero",F(FBL,58),acc); ctext(d,x,y+10,"\"para protegerlo\"",F(FBL,58),acc)
+    if lt>0.9: check(d,x,y+150,60)
+    if lt>1.6: stamp(d,x,y+420,"CUELGA Y LLAMA TÚ",(lt-1.6)/0.3,acc,48)
+SCENES.update({"bk_hook":bk_hook,"bk_llamada":bk_llamada,"bk_cuenta":bk_cuenta,"bk_regla":bk_regla,"bk_cta":cta_bubbles(["SÍ","NO"])})
+# ---------- Falsa policía / gobierno ----------
+def badge(d,cx,cy,s):
+    pts=[(cx+math.cos(math.radians(-90+k*36))*(150 if k%2==0 else 95)*s,cy+math.sin(math.radians(-90+k*36))*(150 if k%2==0 else 95)*s) for k in range(10)]
+    d.polygon(pts,fill=YEL,outline=INK); d.ellipse([cx-55*s,cy-55*s,cx+55*s,cy+55*s],fill=(220,170,20),outline=INK,width=5)
+def po_hook(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); badge(d,540,900,1.6+0.05*math.sin(t*6))
+    if lt>0.3: stamp(d,540,900,"FALSO",(lt-0.3)/0.3,RED,90)
+    if lt>1.0:
+        a=min(1.05,back((lt-1.0)/0.4)); d.rounded_rectangle([540-330*a,1180,540+330*a,1320],30,fill=(60,20,20),outline=RED,width=6); ctext(d,540,1250,"61,000 denuncias al FBI",F(FBL,44*a),(255,220,220))
+def po_amenaza(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,1000; phone(d,cx,cy,520,860,RED)
+    ctext(d,cx,cy-280,"Llamada entrante",F(FB,40),GR); ctext(d,cx,cy-200,"\"Policía\"",F(FBL,56),WH)
+    for k,txt in enumerate(["Orden de arresto","Faltaste a jurado","Paga YA o vas preso"]):
+        a=ease((lt-0.3-k*0.6)/0.4)
+        if a>0: d.rounded_rectangle([cx-230,cy-90+k*130,cx+230,cy+10+k*130],24,fill=(60,20,20),outline=RED,width=4); ctext(d,cx,cy-40+k*130,txt,F(FB,36),(255,220,220))
+def po_pago(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA")
+    for k,txt in enumerate(["Tarjetas de regalo","Criptomonedas","Un mensajero recoge el dinero","\"No le cuentes a nadie\""]):
+        a=ease((lt-0.2-k*0.5)/0.4)
+        if a<=0: continue
+        y=lerp(1500,680+k*170,a); d.rounded_rectangle([110,y-70,970,y+70],30,fill=(60,20,20),outline=RED,width=5)
+        flag(d,180,y+30,0.75); d.text((250,y),txt,font=F(FB,40),fill=(255,220,220),anchor="lm")
+def po_regla(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); x,y=540,900
+    d.rounded_rectangle([x-420,y-260,x+420,y+260],40,fill=CARD2,outline=acc,width=8)
+    ctext(d,x,y-150,"La policía y el gobierno",F(FBL,54),WH); ctext(d,x,y-70,"NUNCA te cobran",F(FBL,58),acc); ctext(d,x,y+10,"por teléfono",F(FBL,58),acc)
+    if lt>0.9: check(d,x,y+150,60)
+    if lt>1.6: stamp(d,x,y+420,"CUELGA Y VERIFICA",(lt-1.6)/0.3,acc,48)
+SCENES.update({"po_hook":po_hook,"po_amenaza":po_amenaza,"po_pago":po_pago,"po_regla":po_regla,"po_cta":cta_bubbles(["SÍ","NO"])})

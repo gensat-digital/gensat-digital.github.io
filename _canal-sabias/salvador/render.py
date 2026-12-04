@@ -31,21 +31,22 @@ def pupusa(d,x,y,s):
     for k in range(5):
         rr=random.Random(k+9); px=x-70*s+rr.random()*120*s; py=y-30*s+rr.random()*40*s; d.ellipse([px,py,px+22*s,py+15*s],fill=(200,150,90))
 os.makedirs("frames",exist_ok=True); N=int(tl.TOTAL*FPS)
-t_peq=tl.wt("pequeño",0); t_volc=tl.wt("volcanes",0); t_veinte=tl.wt("veinte",0)
+t_cual=tl.wt("Sabías",0); t_salv=tl.wt("Salvador",0); t_volc=0.2
 t_joya=tl.wt("Joya",1); t_enterr=tl.wt("enterrado",1); t_ceniza=tl.wt("ceniza",1); t_ollas=tl.wt("ollas",1)
 t_pup=tl.wt("pupusas",2); t_dia=tl.wt("Día",2)
 for n in range(N):
     t=n/FPS; i,lt=tl.at(t)
     im=BG.copy(); d=ImageDraw.Draw(im,"RGBA")
     if i==0:
-        thanks(d,t,"@MariaGarcia-jw5jq",3.2)
-        title_sabias(d,t-3.0,200) if t>3.0 else None
-        flag(d,560,760,380,t)
-        if t>t_peq: a=min(1.1,back((t-t_peq)/0.4)); label(d,"El país más pequeño",540,1080,int(62*a),fill="white"); label(d,"de Centroamérica",540,1160,int(62*a),fill="white")
-        if t>t_volc-0.3:
-            cnt=int(20*ease((t-t_volc+0.3)/1.4))
-            for j in range(min(cnt,6)): volcano(d,130+j*165,1480,0.55,0.5,t)
-            label(d,f"+{cnt} volcanes",540,1310,80,fill=GOLD)
+        vk=ease(t/0.5)
+        for j in range(6): volcano(d,130+j*165,1480,0.55*vk,0.6,t)
+        label(d,"+20 volcanes",540,1310,int(100*min(1.1,back(t/0.35))),fill=GOLD)
+        label(d,"El país más pequeño",540,330,70,fill="white"); label(d,"de Centroamérica",540,420,70,fill="white")
+        if t>t_cual-0.1:
+            title_sabias(d,t-t_cual+0.1,560)
+        if t>t_salv-0.2:
+            a=min(1.1,back((t-t_salv+0.2)/0.4)); flag(d,560,900,400*a,t)
+            label(d,"¡El Salvador!",540,1130,int(90*a),fill="white")
     elif i==1:
         label(d,"Joya de Cerén",540,300,90,fill="white"); label(d,"«la Pompeya de América»",540,400,56,fill=GOLD)
         sm=ease((t-t_enterr)/1.0) if t>t_enterr else 0.3
@@ -55,7 +56,8 @@ for n in range(N):
             a=ease((t-t_ceniza)/1.2); d.rectangle([0,1480-200*a,600,1480],fill=(150,145,140,230))
         if t>t_ollas: a=min(1.1,back((t-t_ollas)/0.45)); pot(d,300,1000,1.2*a,1); label(d,"¡Frijoles de hace 1,400 años!",540,1220,int(54*a),fill="white")
     elif i==2:
-        label(d,"Tierra de pupusas",540,320,92,fill=GOLD)
+        thanks(d,lt,"@MariaGarcia-jw5jq",3.0)
+        label(d,"Tierra de pupusas",540,500 if lt<3.4 else 320,92,fill=GOLD)
         d.ellipse([140,760,940,1100],fill=(60,60,70),outline=OUT,width=8)
         for k in range(3):
             a=back((t-t_pup-k*0.25)/0.4)
@@ -65,5 +67,5 @@ for n in range(N):
         flag(d,540,1050,520,t); cta(d,t,tl,3)
     subs(d,t,tl)
     finish(im,t,i,lt).convert("RGB").save(f"frames/{n:05d}.jpg",quality=92)
-fx=[(0.15,"twinkle",0.5),(3.0,"pop",0.5),(t_volc,"rumble",0.5),(tl.SC[1][0]-0.3,"whoosh",0.4),(t_enterr,"rumble",0.5),(t_ollas,"ding",0.5),(tl.SC[2][0]-0.3,"whoosh",0.4),(t_pup,"pop",0.6),(t_dia,"fanfare",0.4),(tl.SC[3][0]-0.3,"whoosh",0.4),(tl.wt("suscr",3),"ding",0.5),(tl.wt("like",3),"pop",0.6),(tl.wt("comenta",3),"pop",0.6),(tl.wt("comparte",3),"ding",0.5)]
+fx=[(0.05,"rumble",0.6),(t_cual,"pop",0.5),(t_salv,"twinkle",0.5),(tl.SC[2][0],"twinkle",0.4),(tl.SC[1][0]-0.3,"whoosh",0.4),(t_enterr,"rumble",0.5),(t_ollas,"ding",0.5),(tl.SC[2][0]-0.3,"whoosh",0.4),(t_pup,"pop",0.6),(t_dia,"fanfare",0.4),(tl.SC[3][0]-0.3,"whoosh",0.4),(tl.wt("suscr",3),"ding",0.5),(tl.wt("like",3),"pop",0.6),(tl.wt("comenta",3),"pop",0.6),(tl.wt("comparte",3),"ding",0.5)]
 build_audio_video(tl,fx,"sabias_que_salvador.mp4"); print("ok",round(tl.TOTAL,1))

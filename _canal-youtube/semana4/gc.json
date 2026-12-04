@@ -1,7 +1,0 @@
-{"tag":"DINERO EN USA · EN ESPAÑOL","handle":"@PlataClaraUSA1","accent":[46,204,113],
-"scenes":[
-{"say":"¿Vas a regalar una tarjeta de regalo esta Navidad? Revisa estas tres cosas antes de pagarla.","num":"3","text":"cosas antes de comprar una tarjeta de regalo","visual":"gc_hook"},
-{"say":"Uno: revisa el empaque. Si está abierto o el código está raspado, alguien pudo copiar el número y gastarse el dinero.","text":"1. Empaque intacto","visual":"gc_empaque"},
-{"say":"Dos: guarda el recibo. Si la tarjeta llega vacía, con el recibo puedes reclamar en la tienda.","text":"2. Guarda el recibo","visual":"gc_recibo"},
-{"say":"Tres: si alguien te pide pagar una deuda o una multa con tarjetas de regalo, es estafa. Siempre.","text":"3. Nadie cobra con tarjetas de regalo","visual":"gc_pago"},
-{"say":"¿Cuál no sabías? Comenta el número. Suscríbete y compártelo con tu familia.","text":"¿Cuál no sabías?","visual":"gc_cta"}]}

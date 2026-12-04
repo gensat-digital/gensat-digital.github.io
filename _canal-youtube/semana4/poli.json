@@ -1,0 +1,7 @@
+{"tag":"DINERO EN USA · EN ESPAÑOL","handle":"@PlataClaraUSA1","accent":[46,204,113],
+"scenes":[
+{"say":"Mil seiscientos millones de dólares. Eso han robado estafadores que se hacen pasar por policías o por el gobierno, según el FBI.","num":"$1,600","text":"MILLONES robados por falsos policías","visual":"po_hook"},
+{"say":"Te llaman y te dicen que tienes una orden de arresto, o que faltaste a jurado, y que pagues ya para no ir preso.","text":"La amenaza","visual":"po_amenaza"},
+{"say":"Te piden pagar con tarjetas de regalo, criptomonedas, o con un mensajero que pasa por el dinero. Y te dicen que no le cuentes a nadie.","text":"Las señales","visual":"po_pago"},
+{"say":"La policía y el gobierno nunca te llaman para cobrarte. Cuelga, y llama tú al número oficial.","text":"La regla","visual":"po_regla"},
+{"say":"¿Te han llamado así? Comenta sí o no. Suscríbete y compártelo con tu familia.","text":"¿Te ha pasado?","visual":"po_cta"}]}
