@@ -1,0 +1,7 @@
+{"tag":"DINERO EN USA · EN ESPAÑOL","handle":"@PlataClaraUSA1","accent":[46,204,113],
+"scenes":[
+{"say":"Si te llega un código de seis números y alguien te lo pide, no se lo des. Así te roban la cuenta.","num":"6","text":"números que nunca debes dar","visual":"cod_hook"},
+{"say":"Te llaman diciendo que son de tu banco, y te piden el código que te acaba de llegar por mensaje.","text":"La llamada falsa","visual":"cod_llamada"},
+{"say":"Con ese código entran a tu cuenta, te roban el WhatsApp o cambian tu contraseña.","text":"Lo que pueden hacer","visual":"cod_entran"},
+{"say":"Tu banco nunca te pide ese código. Cuelga, y llama tú al número que está detrás de tu tarjeta.","text":"La regla","visual":"cod_regla"},
+{"say":"¿Te han pedido un código así? Comenta sí o no. Suscríbete y compártelo con tu familia.","text":"¿Te ha pasado?","visual":"cod_cta"}]}

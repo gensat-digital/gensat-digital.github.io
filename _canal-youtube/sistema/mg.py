@@ -439,3 +439,62 @@ def mp_full(im,lt,t,acc):
     if a>0: d.rounded_rectangle([330,y0+360,750,y0+460],20,outline=acc,width=8); d.text((350,y0+410),"Pagas todo",font=F(FBL,42),fill=(30,140,80),anchor="lm"); check(d,710,y0+410,32)
     if lt>1.3: s=min(1.1,back((lt-1.3)/0.4)); ctext(d,540,1450,"Intereses: $0",F(FBL,90*s),acc)
 SCENES.update({"mp_hook":mp_hook,"mp_35":mp_35,"mp_100":mp_100,"mp_full":mp_full,"mp_cta":cta_bubbles(["$35","$100","TODO"])})
+# ---------- Código de verificación ----------
+def cod_hook(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,1000; phone(d,cx,cy,520,860,acc)
+    a=back((lt-0.3)/0.4)
+    if a>0.02:
+        s=min(a,1.05); d.rounded_rectangle([cx-215*s,cy-300*s,cx+215*s,cy-40*s],26,fill=WH)
+        d.text((cx-190*s,cy-260*s),"Mensaje · ahora",font=F(FB,26*s),fill=GR,anchor="lm")
+        d.text((cx-190*s,cy-205*s),"Tu código es:",font=F(FB,34*s),fill=INK,anchor="lm")
+        ctext(d,cx,cy-140*s,"482 913",F(FBL,70*s),(40,90,220))
+        d.text((cx-190*s,cy-75*s),"No lo compartas con nadie.",font=F(FB,28*s),fill=RED,anchor="lm")
+    if lt>1.4: stamp(d,cx,cy+260,"NO LO DES",(lt-1.4)/0.3,RED,56)
+def cod_llamada(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,1000; phone(d,cx,cy,520,860,acc)
+    ctext(d,cx,cy-280,"Llamada entrante",F(FB,40),GR); ctext(d,cx,cy-200,"\"Tu banco\"",F(FBL,56),WH)
+    r=70+8*math.sin(t*8); d.ellipse([cx-r,cy-40-r,cx+r,cy-40+r],fill=acc)
+    if lt>0.8:
+        a=min(1.05,back((lt-0.8)/0.4)); d.rounded_rectangle([cx-240*a,cy+90,cx+240*a,cy+300],30,fill=WH,outline=INK,width=5)
+        for j,l in enumerate(["Dime el código que","te acaba de llegar"]): ctext(d,cx,cy+150+j*60,l,F(FB,38*a),INK)
+def cod_entran(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA")
+    for k,txt in enumerate(["Entran a tu cuenta del banco","Se roban tu WhatsApp","Cambian tu contraseña"]):
+        a=ease((lt-0.2-k*0.6)/0.4)
+        if a<=0: continue
+        y=lerp(1500,740+k*190,a); d.rounded_rectangle([130,y-75,950,y+75],30,fill=(60,20,20),outline=RED,width=5)
+        flag(d,200,y+30,0.8); d.text((280,y),txt,font=F(FB,42),fill=(255,220,220),anchor="lm")
+def cod_regla(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); x,y=540,900
+    d.rounded_rectangle([x-400,y-260,x+400,y+260],40,fill=CARD2,outline=acc,width=8)
+    ctext(d,x,y-130,"El banco NUNCA",F(FBL,66),WH); ctext(d,x,y-40,"te pide ese código",F(FBL,66),acc)
+    if lt>0.9: check(d,x,y+130,60)
+    if lt>1.6: stamp(d,x,y+420,"CUELGA Y LLAMA TÚ",(lt-1.6)/0.3,acc,48)
+SCENES.update({"cod_hook":cod_hook,"cod_llamada":cod_llamada,"cod_entran":cod_entran,"cod_regla":cod_regla,"cod_cta":cta_bubbles(["SÍ","NO"])})
+# ---------- Tarjetas de regalo ----------
+def giftcard(d,x,y,s,acc,scratched=False,torn=False):
+    d.rounded_rectangle([x-190*s,y-120*s,x+190*s,y+120*s],int(22*s),fill=(155,89,182),outline=INK,width=6)
+    gift(d,x-100*s,y-10*s,0.9*s,(231,76,60)); ctext(d,x+70*s,y-40*s,"$50",F(FBL,70*s),WH)
+    d.rounded_rectangle([x-20*s,y+40*s,x+170*s,y+95*s],10,fill=(230,230,230) if scratched else (180,185,195)); 
+    if scratched: d.text((x-5*s,y+67*s),"7291-0045",font=F(FB,28*s),fill=INK,anchor="lm")
+    if torn: d.polygon([(x+190*s,y-120*s),(x+110*s,y-120*s),(x+190*s,y-40*s)],fill=INK)
+def gc_hook(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); a=back((lt-0.2)/0.4)
+    if a>0.02: giftcard(d,540,950,1.4*min(a,1.05),acc)
+    if lt>1.2: stamp(d,540,1300,"REVISA ANTES",(lt-1.2)/0.3,acc,56)
+def gc_empaque(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); giftcard(d,540,900,1.3,acc,scratched=lt>0.6,torn=lt>0.6)
+    if lt>0.9:
+        for k,txt in enumerate(["Empaque abierto","Código raspado"]): a=ease((lt-0.9-k*0.4)/0.4); d.rounded_rectangle([200,1180+k*140,880,1290+k*140],30,fill=(60,20,20),outline=RED,width=5); flag(d,260,1265+k*140,0.7); d.text((330,1235+k*140),txt,font=F(FB,44),fill=(255,220,220),anchor="lm")
+def gc_recibo(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); d.rectangle([330,620,750,1250],fill=WH)
+    for k in range(9): d.polygon([(330+k*47,1250),(353+k*47,1280),(376+k*47,1250)],fill=WH)
+    d.text((370,690),"Recibo",font=F(FBL,50),fill=INK)
+    for j,(a,b) in enumerate([("Tarjeta regalo","$50"),("Fecha","5 dic")]): d.text((370,800+j*80),a,font=F(FB,32),fill=INK); d.text((710,800+j*80),b,font=F(FBL,38),fill=INK,anchor="ra")
+    if lt>0.8: stamp(d,540,1080,"GUÁRDALO",(lt-0.8)/0.3,acc,52)
+def gc_pago(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,950; phone(d,cx,cy,520,760,acc)
+    d.rounded_rectangle([cx-215,cy-260,cx+215,cy-30],26,fill=WH)
+    for j,l in enumerate(["Debes una multa.","Paga HOY con tarjetas","de regalo de $500"]): d.text((cx-190,cy-210+j*55),l,font=F(FB,34),fill=INK,anchor="lm")
+    if lt>1.0: stamp(d,cx,cy+180,"¡ES ESTAFA!",(lt-1.0)/0.3,RED,64)
+SCENES.update({"gc_hook":gc_hook,"gc_empaque":gc_empaque,"gc_recibo":gc_recibo,"gc_pago":gc_pago,"gc_cta":cta_bubbles(["1","2","3"])})
