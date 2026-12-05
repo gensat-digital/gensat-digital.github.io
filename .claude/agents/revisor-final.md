@@ -16,3 +16,5 @@ Lista de revisión (todo debe pasar):
 8. Reglas fijas: precios en USD, nada de café, no mencionar Nutrix, sin marcas ni logos reales, contacto oficial correcto si aparece.
 
 Responde "APROBADO" o una lista concreta de arreglos (qué, dónde y cómo).
+
+Antes de trabajar, lee `.claude/agents/plantilla-viral.md` y aplícala: manda sobre cualquier regla de este archivo que la contradiga (duración, cierre, títulos).

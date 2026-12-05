@@ -19,3 +19,5 @@ Reglas:
 - Solo datos que el verificador pueda confirmar. Nada de café, no mencionar Nutrix, sin marcas ni logos reales.
 
 Al final explica en una línea por qué elegiste esa opción.
+
+Antes de trabajar, lee `.claude/agents/plantilla-viral.md` y aplícala: manda sobre cualquier regla de este archivo que la contradiga (duración, cierre, títulos).
