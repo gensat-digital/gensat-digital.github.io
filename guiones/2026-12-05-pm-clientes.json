@@ -1,0 +1,4 @@
+{"hook":{"emoji":"🏆🤔","title":"¿Sabes quién es tu <span class='g'>mejor cliente</span>?","note1":"¿Ana? ¿Luis?","note2":"ni idea… 🤷","qT":"@cuánto"},
+ "problem":{"t":"@si","title":"Si no lo sabes, no lo cuidas","items":[{"label":"🛒 Compraba","lines":["cada semana","$80 promedio","…"],"t":"@cuidar"},{"label":"📉 Ya no","lines":["hace 6 semanas","sin pedidos","nadie notó"],"t":"@puede"}],"verdict":{"text":"Se fue sin que lo notaras 😶","t":"@cuenta"}},
+ "solution":{"t":"@con","title":"Con <span style='color:#f5b83d'>GENSAT</span>, conoces a tus mejores clientes","panel":"Mejores clientes · mes","cards":[{"label":"Cliente A · 12 compras","value":"$960","t":"@clientes"},{"label":"Cliente B · 8 compras","value":"$640","t":"@compran"},{"label":"⚠️ Cliente C · 6 sem.","value":"🔔","t":"@volvieron"}],"bars":[90,72,60,48,35,20],"chartT":"@celular"},
+ "cta":{"t":"@escríbeme","button":"Escríbeme por WhatsApp"}}
