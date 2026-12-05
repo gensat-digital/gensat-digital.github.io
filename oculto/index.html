@@ -148,12 +148,30 @@ dialog .card{border:0;box-shadow:none}
 .pprev{display:block;width:100%;height:auto;max-height:46dvh;object-fit:contain;border-radius:14px;background:var(--bg);margin-bottom:12px}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#0f1720;color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90%;text-align:center}
 .toast.show{opacity:1}
+.home{width:100%;max-width:560px;display:flex;flex-direction:column;gap:16px;align-self:start}
+.lhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.lhead h2{margin:0}
+.lhead .btn{width:auto}
+.chats{list-style:none;margin:0;padding:0}
+.chats li{border-bottom:1px solid var(--line)}
+.chats li:last-child{border-bottom:0}
+.citem{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:10px 4px;border:0;background:none;text-align:left;text-decoration:none;color:inherit;border-radius:12px}
+.citem:hover{background:var(--bg)}
+.citem .tx{flex:1;line-height:1.3}
+.citem b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.citem small{display:block;color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.citem .rt{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none;font-size:12px;color:var(--mute)}
+.cnt{min-width:22px;height:22px;border-radius:11px;background:#2c9b6e;color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;padding:0 6px}
+.cnt.req{background:var(--acc);color:#1b0d08}
+.cinit{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none;font-size:18px}
+.archt{border:0;background:none;color:var(--mute);font-weight:700;min-height:44px;padding:0 4px;font-size:14px}
 mark{background:#ffd76a;color:#000;border-radius:3px}
 </style>
 </head>
 <body>
 <header>
-  <div class="mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="5" y="3" width="14" height="18" rx="3" fill="#1f3a33"/><path d="M8 3h8a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H8l3-2V5z" fill="#8ef0c0"/><circle cx="13.6" cy="12" r="1.1" fill="#0f1720"/></svg></div>
+  <button class="hb" id="bBack" type="button" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span class="sr" id="tBack"></span></button>
+  <div class="mark" id="hMark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="5" y="3" width="14" height="18" rx="3" fill="#1f3a33"/><path d="M8 3h8a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H8l3-2V5z" fill="#8ef0c0"/><circle cx="13.6" cy="12" r="1.1" fill="#0f1720"/></svg></div>
   <div class="ttl"><b id="hTitle">Oculto</b><span id="hSub"></span></div>
   <button class="hb" id="bSearch" type="button" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
   <button class="hb" id="bPeople" type="button" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg><span class="badge" id="reqBadge" hidden></span></button>
@@ -164,7 +182,9 @@ mark{background:#ffd76a;color:#000;border-radius:3px}
 
 <main>
   <section class="screen" id="sHome" hidden>
-    <div class="card">
+   <div class="home">
+    <div class="card" id="listCard" hidden><div class="lhead"><h2 id="tListH"></h2><button class="btn" id="bNew" type="button"></button></div><ul class="chats" id="chatList"></ul><button class="archt" id="bArchT" type="button" hidden></button><ul class="chats" id="archList" hidden></ul></div>
+    <div class="card" id="introCard">
       <div class="pic" aria-hidden="true"><svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2833"/><stop offset="1" stop-color="#0f1720"/></linearGradient><radialGradient id="l" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8ef0c0" stop-opacity=".55"/><stop offset="1" stop-color="#8ef0c0" stop-opacity="0"/></radialGradient></defs><rect width="400" height="140" fill="url(#g)"/><ellipse cx="200" cy="128" rx="120" ry="16" fill="url(#l)"/><rect x="160" y="18" width="80" height="112" rx="6" fill="#24323b"/><path d="M170 24h60v100h-60z" fill="#8ef0c0" opacity=".85"/><path d="M170 24l40 8v100l-40-8z" fill="#152027"/><circle cx="203" cy="80" r="3" fill="#8ef0c0"/><rect x="40" y="40" rx="12" width="90" height="26" fill="#18242c"/><rect x="270" y="78" rx="12" width="90" height="26" fill="#1d4a3b"/><circle cx="352" cy="34" r="12" fill="#ff7a59"/></svg></div>
       <h1 id="tHomeH"></h1>
       <p id="tHomeP"></p>
@@ -172,6 +192,7 @@ mark{background:#ffd76a;color:#000;border-radius:3px}
       <button class="btn" id="bCreate" type="button"></button>
       <p class="small" id="tHomeS"></p>
     </div>
+   </div>
   </section>
 
   <section class="screen" id="sJoin" hidden>
@@ -238,10 +259,13 @@ mark{background:#ffd76a;color:#000;border-radius:3px}
   <div class="set"><span id="tNotif"></span><button class="sw" id="swNotif" type="button" role="switch" aria-checked="false" aria-labelledby="tNotif"></button></div>
   <div class="set"><span id="tSound"></span><button class="sw" id="swSound" type="button" role="switch" aria-checked="true" aria-labelledby="tSound"></button></div>
   <div class="set"><label for="langSel" id="tLang" style="margin:0;font-weight:500;font-size:16px"></label><select id="langSel"><option value="es">Español</option><option value="en">English</option></select></div>
+  <div class="set" id="rowAlias"><span id="tAliasRow"></span><button class="btn alt" id="bAlias" type="button" style="width:auto"></button></div>
+  <div class="set" id="rowArch"><span id="tArchRow"></span><button class="btn alt" id="bArch" type="button" style="width:auto"></button></div>
   <div class="set" id="rowClear"><span id="tClear"></span><button class="btn danger" id="bClear" type="button" style="width:auto"></button></div>
   <p class="small" id="tMenuS"></p>
   <button class="btn alt" id="bMenuX" type="button"></button></div></dialog>
 
+<dialog id="dAlias"><form class="card" id="fAlias" method="dialog"><h2 id="tAliasH"></h2><p id="tAliasP"></p><label class="sr" for="aliasIn" id="tAliasL"></label><input class="field" id="aliasIn" maxlength="30" autocomplete="off"><div class="rowb"><button class="btn alt" value="cancel" formnovalidate id="bAliasNo"></button><button class="btn" value="ok" id="bAliasOk"></button></div></form></dialog>
 <dialog id="dAsk"><div class="card"><h2 id="askH"></h2><p id="askP"></p><div class="rowb"><button class="btn alt" id="askNo" type="button"></button><button class="btn" id="askOk" type="button"></button></div></div></dialog>
 
 <div class="viewer" id="viewer" hidden><img id="viewImg" alt=""><div class="vb"><button class="hb" id="viewOpt" type="button"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg><span class="sr" id="tViewOpt"></span></button><button class="hb" id="viewX" type="button"><span aria-hidden="true">✕</span><span class="sr" id="tViewX"></span></button></div><p class="vnote" id="viewNote" hidden></p></div>
@@ -272,7 +296,7 @@ copied:'Copiado',copyFail:'Mantén pulsado el enlace para copiarlo',bad:'Este en
 newReq:' quiere entrar al chat',joined:' entró al chat',left:' salió del chat',ttlSet:'Mensajes temporales: ',pinned:'Fijado',
 micNo:'No se pudo usar el micrófono. Revisa los permisos del navegador.',notifNo:'Este navegador no permite avisos. En iPhone, agrega la página a la pantalla de inicio.',tooBig:'La foto es demasiado grande.',upFail:'No se pudo subir el archivo.',
 askRemove:'¿Quitar a esta persona?',askRemoveP:'Ya no podrá leer los mensajes nuevos. Se cambia la llave del chat para todos los demás.',askClear:'¿Vaciar el chat en este dispositivo?',askClearP:'Se borra solo tu copia. Las demás personas conservan la suya.',yes:'Sí',no:'No',
-newMsg:'Nuevo mensaje',from:'de ',lockedOn:'Invitaciones cerradas',
+newMsg:'Nuevo mensaje',back:'Mis chats',listH:'Mis chats',newChat:'Nuevo chat',arch:'Archivados',archRow:'Archivar este chat (se guarda, no se borra)',archB:'Archivar',unarch:'Desarchivar',aliasRow:'Nombre del chat',aliasB:'Cambiar',aliasH:'Nombre del chat',aliasP:'Solo se ve en este dispositivo. Por ejemplo: Ana, Trabajo, Familia.',aliasL:'Nombre del chat',newChatT:'Chat nuevo',stPending:'Esperando que te acepten',stDenied:'No te aceptaron',stRemoved:'Ya no estás en este chat',wantIn:' quiere entrar',wantInN:' quieren entrar',archived:'Chat archivado',newMsg1:' mensaje nuevo',newMsgsN:' mensajes nuevos',unarchived:'Chat desarchivado',from:'de ',lockedOn:'Invitaciones cerradas',
 animals:['Colibrí','Jaguar','Cóndor','Delfín','Lince','Búho','Tucán','Zorro','Halcón','Manatí','Puma','Gacela'],adj:['azul','sereno','veloz','alegre','curioso','valiente','tranquilo','brillante']},
 en:{homeH:'Talk privately, only with the people you choose',homeP:'Create a chat, share the link and approve each person before they can read or write. No accounts, no profile photos, from any country.',
 create:'Create an Oculto chat',homeS:'End-to-end encrypted: not even the server can read the messages.',
@@ -295,7 +319,7 @@ copied:'Copied',copyFail:'Press and hold the link to copy it',bad:'This link is 
 newReq:' wants to join the chat',joined:' joined the chat',left:' left the chat',ttlSet:'Disappearing messages: ',pinned:'Pinned',
 micNo:'Could not use the microphone. Check the browser permissions.',notifNo:'This browser does not allow alerts. On iPhone, add the page to the Home Screen.',tooBig:'The photo is too large.',upFail:'Could not upload the file.',
 askRemove:'Remove this person?',askRemoveP:'They will no longer read new messages. The chat key changes for everyone else.',askClear:'Clear the chat on this device?',askClearP:'Only your copy is deleted. Others keep theirs.',yes:'Yes',no:'No',
-newMsg:'New message',from:'from ',lockedOn:'Invitations closed',
+newMsg:'New message',back:'My chats',listH:'My chats',newChat:'New chat',arch:'Archived',archRow:'Archive this chat (kept, not deleted)',archB:'Archive',unarch:'Unarchive',aliasRow:'Chat name',aliasB:'Change',aliasH:'Chat name',aliasP:'Only shown on this device. For example: Ana, Work, Family.',aliasL:'Chat name',newChatT:'New chat',stPending:'Waiting to be accepted',stDenied:'You were not accepted',stRemoved:'You are no longer in this chat',wantIn:' wants to join',wantInN:' want to join',archived:'Chat archived',newMsg1:' new message',newMsgsN:' new messages',unarchived:'Chat unarchived',from:'from ',lockedOn:'Invitations closed',
 animals:['Hummingbird','Jaguar','Condor','Dolphin','Lynx','Owl','Toucan','Fox','Hawk','Manatee','Puma','Gazelle'],adj:['Blue','Calm','Swift','Happy','Curious','Brave','Quiet','Bright']}
 };
 const EMO=['😀','😂','🥹','😊','😍','😘','😎','🤔','😅','😢','😭','😡','👍','👎','👏','🙏','💪','🤝','❤️','🔥','🎉','✅','👀','😴','🙌','🤗','😉','🥳','💯','✨','🌹','⭐'];
@@ -338,14 +362,14 @@ const saveM=()=>{const keep=msgs.filter(m=>m.st!=='p');store.set('oc.m.'+R.id,ke
 const isAdmin=()=>S&&S.role==='admin';
 const memberName=id=>{const m=(S.members||[]).find(x=>x.id===id);return m?m.n:''};
 
-function show(id){for(const s of ['sHome','sJoin','sWait','sOut','sChat'])$(s).hidden=s!==id;const chat=id==='sChat';$('composer').hidden=!chat;$('bSearch').hidden=!chat;$('bPeople').hidden=!chat;if(!chat){$('pinbar').hidden=true;$('searchbar').hidden=true}}
+function show(id){for(const s of ['sHome','sJoin','sWait','sOut','sChat'])$(s).hidden=s!==id;$('bBack').hidden=id==='sHome';$('hMark').hidden=id!=='sHome';if(id==='sHome')renderList();const chat=id==='sChat';$('composer').hidden=!chat;$('bSearch').hidden=!chat;$('bPeople').hidden=!chat;if(!chat){$('pinbar').hidden=true;$('searchbar').hidden=true}}
 
 function applyLang(){
   document.documentElement.lang=lang;
   const map={tHomeH:'homeH',tHomeP:'homeP',bCreate:'create',tHomeS:'homeS',tJoinH:'joinH',tJoinP:'joinP',tJoinL:'joinL',bJoinRand:'rand',bJoin:'join',tWaitH:'waitH',tWaitP:'waitP',bResend:'resend',bOutHome:'home',
   tNameH:'nameH',tNameL:'nameL',bNameRand:'rand',bNameOk:'ok',tEditH:'editH',tEditL:'editL',bEditNo:'cancel',bEditOk:'ok',tShareH:'shareH',tShareP:'shareP',tLinkL:'linkL',bCopy:'copy',bShareNative:'more',bShareX:'close',tShareS:'shareS',
   tPeopleH:'peopleH',tReqH:'reqH',tMemH:'memH',tLock:'lock',bInvite2:'invite',bPeopleX:'close',tMenuH:'menuH',tInvRow:'invRow',bInvite:'invite',tRenRow:'renRow',bRename:'rename',tTtl:'ttl',tNotif:'notif',tSound:'sound',tLang:'lang',tClear:'clear',bClear:'clearB',tMenuS:'menuS',bMenuX:'close',
-  tTxtL:'msg',tPhotoL:'photo',tSendL:'send',tRecX:'recX',tRecOk:'recOk',tRecOn:'recOn',tViewX:'viewX',tViewOpt:'viewOpt',tPhotoH:'photoH',tCapL:'capL',tOnce:'once',tOnceS:'onceS',bPhotoNo:'cancel',bPhotoOk:'sendB',tQ:'q',qX:'qClose',askNo:'no',askOk:'yes'};
+  tTxtL:'msg',tBack:'back',tListH:'listH',bNew:'newChat',tArchRow:'archRow',tAliasRow:'aliasRow',bAlias:'aliasB',tAliasH:'aliasH',tAliasP:'aliasP',tAliasL:'aliasL',bAliasNo:'cancel',bAliasOk:'ok',tPhotoL:'photo',tSendL:'send',tRecX:'recX',tRecOk:'recOk',tRecOn:'recOn',tViewX:'viewX',tViewOpt:'viewOpt',tPhotoH:'photoH',tCapL:'capL',tOnce:'once',tOnceS:'onceS',bPhotoNo:'cancel',bPhotoOk:'sendB',tQ:'q',qX:'qClose',askNo:'no',askOk:'yes'};
   for(const id in map)$(id).textContent=t(map[id]);
   $('feats').innerHTML=t('feats').map(f=>'<li>'+esc(f)+'</li>').join('');
   $('txt').placeholder=t('ph');$('q').placeholder=t('q');
@@ -547,13 +571,13 @@ async function loadMedia(m){blobs[m.id]=null;const med=m.img||m.voice;
 function fabUI(){$('fab').hidden=atBottom;$('fabN').hidden=!unread;$('fabN').textContent=unread}
 function markSeen(){if(document.hidden||!atBottom||!S||S.status!=='member')return;
   const last=msgs.filter(m=>m.from!==me&&!m.sys).reduce((a,m)=>Math.max(a,m.ts),0);
-  unread=0;fabUI();
+  unread=0;fabUI();if(last>(S.readTs||0)){S.readTs=last;saveS()}
   if(last>lastSeenSent){lastSeenSent=last;clearTimeout(markSeen.t);markSeen.t=setTimeout(()=>sendChat({type:'seen',upto:last}).catch(()=>{}),900)}}
 
 function header(){
   const sub=$('hSub');sub.className='';$('reqBadge').hidden=!(isAdmin()&&S.reqs.length);$('reqBadge').textContent=isAdmin()?S.reqs.length:'';
   if(!R||!S||S.status!=='member'){$('hTitle').textContent='Oculto';sub.textContent=R&&status!=='on'?t(status):'';return}
-  $('hTitle').textContent=S.title||'Oculto';
+  $('hTitle').textContent=chatTitle(R.id,S);
   if(status!=='on'){sub.textContent=t(status);return}
   const now=Date.now(),ty=Object.entries(typers).filter(([k,v])=>v.until>now&&k!==me);
   if(ty.length){sub.className='typ';sub.textContent=ty.length===1?ty[0][1].n+t('typing'):ty.length+t('typingN');return}
@@ -568,6 +592,55 @@ function header(){
 let actx;function beep(){if(!prefs.sound)return;try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,actx.currentTime);g.gain.exponentialRampToValueAtTime(.12,actx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+.25);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.26)}catch(e){}}
 function notify(title,body){if(!document.hidden&&atBottom)return;beep();if(prefs.notif&&document.hidden&&'Notification' in window&&Notification.permission==='granted'){try{new Notification('Oculto',{body:clip(title,24)+(body?': '+clip(body,80):''),tag:'oculto'})}catch(e){}}}
 
+/* ---------- mis chats ---------- */
+const getIndex=()=>{const l=store.get('oc.list',[]);return Array.isArray(l)?l:[]};
+const setIndex=l=>store.set('oc.list',l);
+function regIndex(id,raw){const l=getIndex();const it=l.find(x=>x.id===id);if(it){if(it.raw!==raw){it.raw=raw;setIndex(l)}}else{l.push({id,raw,alias:'',arch:false,add:Date.now()});setIndex(l)}}
+function chatTitle(id,s){const it=getIndex().find(x=>x.id===id);if(it&&it.alias)return it.alias;
+  const others=((s&&s.members)||[]).filter(x=>x.id!==me).map(x=>x.n).filter(Boolean);
+  if(others.length)return others.slice(0,3).join(', ')+(others.length>3?' +'+(others.length-3):'');
+  return s&&s.title&&s.title!=='Oculto'?s.title:t('newChatT')}
+const polled={};
+function chatRow(it){const s=store.get('oc.s.'+it.id,null);if(!s||s.status==='new')return '';
+  const ms=store.get('oc.m.'+it.id,[]);const last=ms.filter(m=>!m.sys).sort((a,b)=>a.ts-b.ts).pop();
+  const title=chatTitle(it.id,s);
+  let sub='',when=last?last.ts:(s.inTs||it.add||0);
+  if(s.status==='pending')sub=t('stPending');else if(s.status==='denied')sub=t('stDenied');else if(s.status==='removed')sub=t('stRemoved');
+  else if(last)sub=(last.from===me?t('you')+': ':'')+preview(last);else sub=t('empty');
+  const local=ms.filter(m=>!m.sys&&m.from!==me&&m.ts>(s.readTs||0)).length;
+  const n=local+((polled[it.id]&&polled[it.id].n)||0);
+  const pn=(polled[it.id]&&polled[it.id].n)||0;if(pn&&s.status==='member')sub=pn+(pn>1?t('newMsgsN'):t('newMsg1'));
+  const reqs=s.role==='admin'?(s.reqs||[]).length+((polled[it.id]&&polled[it.id].r)||0):0;
+  const d=new Date(when),today=new Date().toDateString()===d.toDateString();
+  const ws=when?(today?hm(when):d.toLocaleDateString(lang,{day:'numeric',month:'short'})):'';
+  return '<li><a class="citem" href="#'+esc(it.id+'.'+it.raw)+'"><span class="cinit" aria-hidden="true" style="background:hsl('+hue(it.id)+' 45% 40%)">'+esc(title.trim().charAt(0).toUpperCase()||'?')+'</span><span class="tx"><b>'+esc(title)+'</b><small>'+esc(reqs?reqs+(reqs>1?t('wantInN'):t('wantIn')):sub)+'</small></span><span class="rt">'+esc(ws)+(reqs?'<span class="cnt req">'+reqs+'</span>':n?'<span class="cnt">'+n+'</span>':'')+'</span></a>'+(it.arch?'<button class="archt" data-unarch="'+esc(it.id)+'" type="button">'+esc(t('unarch'))+'</button>':'')+'</li>'}
+function sortKey(it){const ms=store.get('oc.m.'+it.id,[]);const l=ms.length?ms[ms.length-1].ts:0;const s=store.get('oc.s.'+it.id,{})||{};return Math.max(l,s.inTs||0,it.add||0)}
+function renderList(){const l=getIndex().sort((a,b)=>sortKey(b)-sortKey(a));
+  const act=l.filter(x=>!x.arch).map(chatRow).filter(Boolean),arc=l.filter(x=>x.arch).map(chatRow).filter(Boolean);
+  $('listCard').hidden=!act.length&&!arc.length;$('introCard').hidden=!!(act.length||arc.length);
+  $('chatList').innerHTML=act.join('');$('chatList').hidden=!act.length;
+  $('bArchT').hidden=!arc.length;$('bArchT').textContent=t('arch')+' ('+arc.length+')';$('archList').innerHTML=arc.join('');
+  $('bArchT').setAttribute('aria-expanded',String(!$('archList').hidden))}
+let pollT=null;
+async function pollAll(){clearTimeout(pollT);if(location.hash)return;
+  for(const it of getIndex()){if(it.arch)continue;const s=store.get('oc.s.'+it.id,null);if(!s||s.status!=='member'||!s.keys||!s.keys[s.v])continue;
+    try{const raw=b64u.dec(s.keys[s.v]),key=await AES(raw),topic=await topicOf(raw);const topics=[topic];let lk=null;
+      if(s.role==='admin'){lk=await AES(b64u.dec(it.raw));topics.push('oc-'+it.id)}
+      const r=await fetch(SERVER+topics.join(',')+'/json?poll=1&since='+encodeURIComponent(s.lastId||'all'));if(!r.ok)continue;
+      const lines=(await r.text()).split('\n');let n=0;const req=new Set();
+      for(const ln of lines){if(!ln.trim())continue;let j;try{j=JSON.parse(ln)}catch(e){continue}if(j.event!=='message'||typeof j.message!=='string'||j.attachment)continue;
+        if(j.topic===topic){const o=await unseal(key,j.message);if(o&&o.type==='msg'&&o.from!==me)n++}
+        else if(lk){const o=await unseal(lk,j.message);const f=o&&clip(o.from,20);if(o&&o.type==='req'&&f&&!s.members.some(x=>x.id===f)&&!(s.denied||[]).includes(f)&&!(s.removed||[]).includes(f)&&!(s.reqs||[]).some(x=>x.id===f))req.add(f)}}
+      polled[it.id]={n,r:req.size}}catch(e){}}
+  if(!location.hash){renderList();pollT=setTimeout(pollAll,30000)}}
+$('bNew').onclick=()=>$('bCreate').click();
+$('bArchT').onclick=()=>{$('archList').hidden=!$('archList').hidden;renderList()};
+$('archList').addEventListener('click',e=>{const b=e.target.closest('[data-unarch]');if(!b)return;const l=getIndex();const it=l.find(x=>x.id===b.dataset.unarch);if(it){it.arch=false;setIndex(l);renderList();toast(t('unarchived'))}});
+$('bBack').onclick=()=>{location.hash=''};
+$('bAlias').onclick=()=>{$('dMenu').close();const it=getIndex().find(x=>x.id===R.id);$('aliasIn').value=(it&&it.alias)||'';$('dAlias').showModal();setTimeout(()=>$('aliasIn').select(),60)};
+$('fAlias').addEventListener('submit',e=>{if(e.submitter&&e.submitter.value==='cancel')return;const l=getIndex();const it=l.find(x=>x.id===R.id);if(it){it.alias=$('aliasIn').value.trim().replace(/\s+/g,' ').slice(0,30);setIndex(l);header()}});
+$('bArch').onclick=()=>{const l=getIndex();const it=l.find(x=>x.id===R.id);if(!it)return;it.arch=!it.arch;setIndex(l);$('dMenu').close();toast(it.arch?t('archived'):t('unarchived'));if(it.arch)location.hash=''};
+
 /* ---------- pantallas ---------- */
 function showOut(){applyLang();show('sOut');header()}
 function enterChat(){show('sChat');applyLang();toBottom();setTimeout(()=>{if(matchMedia('(pointer:fine)').matches)$('txt').focus()},80)}
@@ -576,12 +649,13 @@ async function enter(){
   if(es){es.close();es=null}
   for(const k in blobs)if(blobs[k])URL.revokeObjectURL(blobs[k]);blobs={};
   const h=location.hash.slice(1);R=null;S=null;msgs=[];chatKey=null;chatTopic='';seenBy={};pings={};typers={};shown=new Set();searchQ='';setReply(null);
-  if(!h){show('sHome');header();return}
+  if(!h){show('sHome');header();pollAll();return}
   const m=/^([A-Za-z0-9_-]{16})\.([A-Za-z0-9_-]{43})$/.exec(h);
   if(!m){show('sHome');header();toast(t('bad'));return}
   R={id:m[1]};lobbyKey=await AES(b64u.dec(m[2]));lobbyTopic='oc-'+R.id;R.raw=m[2];
   S=store.get('oc.s.'+R.id,null)||{role:'guest',status:'new',reqs:[],members:[],keys:{},v:0};
   msgs=store.get('oc.m.'+R.id,[]);seenBy=store.get('oc.seen.'+R.id,{});
+  regIndex(R.id,R.raw);
   if(S.status==='member'){await useKey();enterChat()}
   else if(S.status==='pending')show('sWait');
   else if(S.status==='denied'||S.status==='removed'){showOut()}
@@ -630,7 +704,7 @@ $('bInvite2').onclick=openShare;$('bInvite').onclick=openShare;
 $('dPeople').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.acc)accept(b.dataset.acc);if(b.dataset.den)deny(b.dataset.den);if(b.dataset.rem)removeMember(b.dataset.rem)});
 $('swLock').onclick=()=>{S.locked=!S.locked;saveS();peopleUI();toast(S.locked?t('lockedOn'):'✓')};
 
-$('bMenu').onclick=()=>{const inChat=S&&S.status==='member';for(const id of ['rowInvite','rowRename','rowTtl','rowClear'])$(id).hidden=!inChat;$('rowInvite').hidden=!inChat||!isAdmin();
+$('bMenu').onclick=()=>{const inChat=S&&S.status==='member';for(const id of ['rowInvite','rowRename','rowTtl','rowClear','rowAlias','rowArch'])$(id).hidden=!inChat;if(R){const it=getIndex().find(x=>x.id===R.id);$('bArch').textContent=it&&it.arch?t('unarch'):t('archB')}$('rowInvite').hidden=!inChat||!isAdmin();
   if(inChat)$('ttlSel').value=String(S.ttl||0);$('swNotif').setAttribute('aria-checked',String(prefs.notif&&'Notification' in window&&Notification.permission==='granted'));$('swSound').setAttribute('aria-checked',String(prefs.sound));$('dMenu').showModal()};
 $('bMenuX').onclick=()=>$('dMenu').close();
 $('bRename').onclick=()=>{$('dMenu').close();openName(false)};
