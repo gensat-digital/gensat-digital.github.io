@@ -139,7 +139,13 @@ dialog .card{border:0;box-shadow:none}
 @media (prefers-reduced-motion:reduce){.sw::after{transition:none}}
 .viewer{position:fixed;inset:0;background:rgba(0,0,0,.92);display:grid;place-items:center;z-index:20;padding:20px}
 .viewer img{max-width:100%;max-height:100%;border-radius:8px}
-.viewer button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;color:#fff;background:rgba(255,255,255,.12)}
+.viewer .vb{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;display:flex;gap:8px}.viewer .vb button{color:#fff;background:rgba(255,255,255,.14)}
+.viewer .vnote{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#fff;font-size:14px;opacity:.85;padding:0 16px}
+.once{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px 6px 6px;margin:2px -4px 4px;border-radius:12px;background:rgba(127,127,127,.14);font-weight:700;font-size:14.5px}
+.once i{width:34px;height:34px;border-radius:50%;border:2px dashed currentColor;display:grid;place-items:center;font-style:normal;font-size:13px;flex:none}
+.once.done{font-weight:500;color:var(--mute)}
+.once.go{cursor:pointer}
+.pprev{display:block;width:100%;height:auto;max-height:46dvh;object-fit:contain;border-radius:14px;background:var(--bg);margin-bottom:12px}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#0f1720;color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90%;text-align:center}
 .toast.show{opacity:1}
 mark{background:#ffd76a;color:#000;border-radius:3px}
@@ -238,7 +244,8 @@ mark{background:#ffd76a;color:#000;border-radius:3px}
 
 <dialog id="dAsk"><div class="card"><h2 id="askH"></h2><p id="askP"></p><div class="rowb"><button class="btn alt" id="askNo" type="button"></button><button class="btn" id="askOk" type="button"></button></div></div></dialog>
 
-<div class="viewer" id="viewer" hidden><img id="viewImg" alt=""><button class="hb" id="viewX" type="button"><span aria-hidden="true">✕</span><span class="sr" id="tViewX"></span></button></div>
+<div class="viewer" id="viewer" hidden><img id="viewImg" alt=""><div class="vb"><button class="hb" id="viewOpt" type="button"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg><span class="sr" id="tViewOpt"></span></button><button class="hb" id="viewX" type="button"><span aria-hidden="true">✕</span><span class="sr" id="tViewX"></span></button></div><p class="vnote" id="viewNote" hidden></p></div>
+<dialog id="dPhoto"><form class="card" id="fPhoto" method="dialog"><h2 id="tPhotoH"></h2><img class="pprev" id="photoPrev" alt="" width="400" height="300"><label for="photoCap" id="tCapL"></label><input class="field" id="photoCap" maxlength="1500" autocomplete="off"><div class="set"><span id="tOnce"></span><button class="sw" id="swOnce" type="button" role="switch" aria-checked="false" aria-labelledby="tOnce"></button></div><p class="small" id="tOnceS" style="margin-top:8px"></p><div class="rowb"><button class="btn alt" value="cancel" formnovalidate id="bPhotoNo"></button><button class="btn" value="ok" id="bPhotoOk"></button></div></form></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -246,7 +253,7 @@ mark{background:#ffd76a;color:#000;border-radius:3px}
 const T={
 es:{homeH:'Habla en privado, solo con quien tú elijas',homeP:'Crea un chat, comparte el enlace y acepta a cada persona antes de que pueda leer o escribir. Sin cuentas, sin fotos de perfil, desde cualquier país.',
 create:'Crear chat Oculto',homeS:'Cifrado de extremo a extremo: ni el servidor puede leer los mensajes.',
-feats:['Aprobación de cada persona','Responder','Reacciones','Editar y borrar','Fijar mensaje','Fotos','Notas de voz','Escribiendo…','Visto ✓✓','En línea','Mensajes temporales','Buscar'],
+feats:['Aprobación de cada persona','Responder','Reacciones','Editar y borrar','Fijar mensaje','Fotos','Fotos de una sola vez','Notas de voz','Escribiendo…','Visto ✓✓','En línea','Mensajes temporales','Buscar'],
 joinH:'Te invitaron a un chat Oculto',joinP:'Elige un nombre (puede ser anónimo) y pide entrar. Quien creó el chat debe aceptarte antes de que puedas leer o escribir.',joinL:'Tu nombre en este chat',rand:'Otro al azar',join:'Pedir entrar',
 waitH:'Esperando que te acepten',waitP:'Tu solicitud llegó. En cuanto quien creó el chat te acepte, se abrirá la conversación aquí mismo. Puedes dejar esta página abierta.',resend:'Enviar la solicitud otra vez',
 deniedH:'No te aceptaron',deniedP:'Quien creó este chat no aceptó tu solicitud.',removedH:'Ya no estás en este chat',removedP:'Quien creó el chat te quitó de la conversación.',home:'Ir al inicio',
@@ -255,7 +262,7 @@ shareH:'Invitar a alguien',shareP:'Envía el enlace por WhatsApp, Telegram, Mess
 peopleH:'Personas',reqH:'Quieren entrar',memH:'En el chat',accept:'Aceptar',deny:'Rechazar',remove:'Quitar',lock:'Cerrar invitaciones (rechazar nuevas solicitudes)',creator:'Creador',youTag:'tú',
 menuH:'Opciones',invRow:'Invitar personas',invite:'Invitar',renRow:'Tu nombre',rename:'Cambiar',ttl:'Mensajes temporales',ttlOpts:[['0','Desactivados'],['3600000','1 hora'],['86400000','24 horas'],['604800000','7 días']],notif:'Avisos en este dispositivo',sound:'Sonido',lang:'Idioma',clear:'Vaciar chat en este dispositivo',clearB:'Vaciar',
 menuS:'Oculto guarda el historial solo en tus dispositivos. El servidor guarda los mensajes cifrados hasta 12 horas, y las fotos y notas de voz hasta 3 horas.',
-msg:'Mensaje',ph:'Mensaje',send:'Enviar o grabar nota de voz',photo:'Enviar foto',recX:'Descartar nota de voz',recOk:'Enviar nota de voz',recOn:'Grabando…',viewX:'Cerrar foto',
+msg:'Mensaje',ph:'Mensaje',send:'Enviar o grabar nota de voz',photo:'Enviar foto',recX:'Descartar nota de voz',recOk:'Enviar nota de voz',recOn:'Grabando…',viewX:'Cerrar foto',viewOpt:'Opciones de la foto',photoH:'Enviar foto',capL:'Texto (opcional)',once:'Ver una sola vez',onceS:'La otra persona podrá abrirla una sola vez. Después desaparece de su chat. No evita capturas de pantalla.',onceMsg:'Foto de una sola vez',onceTap:'Toca para ver',onceOpened:'Abierta',onceSent:'Enviada',onceNote:'Foto de una sola vez: al cerrarla ya no podrás verla de nuevo.',sendB:'Enviar',holdTip:'Mantén pulsado un mensaje para ver sus opciones',
 search:'Buscar',q:'Buscar en el chat',qClose:'Cerrar',
 reply:'Responder',copyT:'Copiar texto',pin:'Fijar',unpin:'Quitar fijado',edit:'Editar',delAll:'Eliminar para todos',delMe:'Eliminar para mí',editH:'Editar mensaje',editL:'Mensaje',
 online:'en línea',lastSeen:'últ. vez ',conn:'conectando…',off:'sin conexión, reintentando…',typing:' está escribiendo…',typingN:' personas escribiendo…',people:' personas',onlyYou:'solo tú por ahora, invita a alguien',
@@ -269,7 +276,7 @@ newMsg:'Nuevo mensaje',from:'de ',lockedOn:'Invitaciones cerradas',
 animals:['Colibrí','Jaguar','Cóndor','Delfín','Lince','Búho','Tucán','Zorro','Halcón','Manatí','Puma','Gacela'],adj:['azul','sereno','veloz','alegre','curioso','valiente','tranquilo','brillante']},
 en:{homeH:'Talk privately, only with the people you choose',homeP:'Create a chat, share the link and approve each person before they can read or write. No accounts, no profile photos, from any country.',
 create:'Create an Oculto chat',homeS:'End-to-end encrypted: not even the server can read the messages.',
-feats:['Approve each person','Reply','Reactions','Edit and delete','Pin a message','Photos','Voice notes','Typing…','Seen ✓✓','Online','Disappearing messages','Search'],
+feats:['Approve each person','Reply','Reactions','Edit and delete','Pin a message','Photos','View-once photos','Voice notes','Typing…','Seen ✓✓','Online','Disappearing messages','Search'],
 joinH:'You were invited to an Oculto chat',joinP:'Pick a name (it can be anonymous) and ask to join. The chat creator must accept you before you can read or write.',joinL:'Your name in this chat',rand:'Another random one',join:'Ask to join',
 waitH:'Waiting to be accepted',waitP:'Your request arrived. As soon as the chat creator accepts you, the conversation will open right here. You can keep this page open.',resend:'Send the request again',
 deniedH:'You were not accepted',deniedP:'The creator of this chat did not accept your request.',removedH:'You are no longer in this chat',removedP:'The chat creator removed you from the conversation.',home:'Go to start',
@@ -278,7 +285,7 @@ shareH:'Invite someone',shareP:'Send the link by WhatsApp, Telegram, Messenger o
 peopleH:'People',reqH:'Want to join',memH:'In the chat',accept:'Accept',deny:'Decline',remove:'Remove',lock:'Close invitations (decline new requests)',creator:'Creator',youTag:'you',
 menuH:'Options',invRow:'Invite people',invite:'Invite',renRow:'Your name',rename:'Change',ttl:'Disappearing messages',ttlOpts:[['0','Off'],['3600000','1 hour'],['86400000','24 hours'],['604800000','7 days']],notif:'Alerts on this device',sound:'Sound',lang:'Language',clear:'Clear chat on this device',clearB:'Clear',
 menuS:'Oculto keeps the history only on your devices. The server keeps encrypted messages for up to 12 hours, and photos and voice notes for up to 3 hours.',
-msg:'Message',ph:'Message',send:'Send or record a voice note',photo:'Send a photo',recX:'Discard voice note',recOk:'Send voice note',recOn:'Recording…',viewX:'Close photo',
+msg:'Message',ph:'Message',send:'Send or record a voice note',photo:'Send a photo',recX:'Discard voice note',recOk:'Send voice note',recOn:'Recording…',viewX:'Close photo',viewOpt:'Photo options',photoH:'Send photo',capL:'Caption (optional)',once:'View once',onceS:'The other person can open it only once. Then it disappears from their chat. It does not prevent screenshots.',onceMsg:'View-once photo',onceTap:'Tap to view',onceOpened:'Opened',onceSent:'Sent',onceNote:'View-once photo: after closing it you cannot see it again.',sendB:'Send',holdTip:'Press and hold a message to see its options',
 search:'Search',q:'Search the chat',qClose:'Close',
 reply:'Reply',copyT:'Copy text',pin:'Pin',unpin:'Unpin',edit:'Edit',delAll:'Delete for everyone',delMe:'Delete for me',editH:'Edit message',editL:'Message',
 online:'online',lastSeen:'last seen ',conn:'connecting…',off:'offline, retrying…',typing:' is typing…',typingN:' people typing…',people:' people',onlyYou:'just you for now, invite someone',
@@ -338,7 +345,7 @@ function applyLang(){
   const map={tHomeH:'homeH',tHomeP:'homeP',bCreate:'create',tHomeS:'homeS',tJoinH:'joinH',tJoinP:'joinP',tJoinL:'joinL',bJoinRand:'rand',bJoin:'join',tWaitH:'waitH',tWaitP:'waitP',bResend:'resend',bOutHome:'home',
   tNameH:'nameH',tNameL:'nameL',bNameRand:'rand',bNameOk:'ok',tEditH:'editH',tEditL:'editL',bEditNo:'cancel',bEditOk:'ok',tShareH:'shareH',tShareP:'shareP',tLinkL:'linkL',bCopy:'copy',bShareNative:'more',bShareX:'close',tShareS:'shareS',
   tPeopleH:'peopleH',tReqH:'reqH',tMemH:'memH',tLock:'lock',bInvite2:'invite',bPeopleX:'close',tMenuH:'menuH',tInvRow:'invRow',bInvite:'invite',tRenRow:'renRow',bRename:'rename',tTtl:'ttl',tNotif:'notif',tSound:'sound',tLang:'lang',tClear:'clear',bClear:'clearB',tMenuS:'menuS',bMenuX:'close',
-  tTxtL:'msg',tPhotoL:'photo',tSendL:'send',tRecX:'recX',tRecOk:'recOk',tRecOn:'recOn',tViewX:'viewX',tQ:'q',qX:'qClose',askNo:'no',askOk:'yes'};
+  tTxtL:'msg',tPhotoL:'photo',tSendL:'send',tRecX:'recX',tRecOk:'recOk',tRecOn:'recOn',tViewX:'viewX',tViewOpt:'viewOpt',tPhotoH:'photoH',tCapL:'capL',tOnce:'once',tOnceS:'onceS',bPhotoNo:'cancel',bPhotoOk:'sendB',tQ:'q',qX:'qClose',askNo:'no',askOk:'yes'};
   for(const id in map)$(id).textContent=t(map[id]);
   $('feats').innerHTML=t('feats').map(f=>'<li>'+esc(f)+'</li>').join('');
   $('txt').placeholder=t('ph');$('q').placeholder=t('q');
@@ -446,14 +453,14 @@ function onChat(o,j){
     if(ex){if(ex.st){delete ex.st;saveM();sched()}return}
     if(store.get('oc.hid.'+R.id,[]).includes(id))return;
     const m={id,from,n:clip(o.n,24)||'?',t:clip(o.t,1500),ts,reply:o.reply?clip(o.reply,20):null,exp:Number(o.exp)||0};
-    if(o.img&&typeof o.img.url==='string'&&o.img.url.startsWith(SERVER+'file/'))m.img={url:o.img.url,k:clip(o.img.k,60),w:+o.img.w||0,h:+o.img.h||0};
+    if(o.img&&typeof o.img.url==='string'&&o.img.url.startsWith(SERVER+'file/'))m.img={url:o.img.url,k:clip(o.img.k,60),w:+o.img.w||0,h:+o.img.h||0,once:!!o.img.once};
     if(o.voice&&typeof o.voice.url==='string'&&o.voice.url.startsWith(SERVER+'file/'))m.voice={url:o.voice.url,k:clip(o.voice.k,60),type:clip(o.voice.type,40),d:+o.voice.d||0};
     msgs.push(m);
     for(const op of pendOps[id]||[])applyOp(op);delete pendOps[id];
     saveM();sched();
     if(from!==me&&Date.now()-ts<120000){if(document.hidden||!atBottom){unread++;if(document.hidden)document.title='('+unread+') Oculto'}notify(m.n,m.img?t('photoMsg'):m.voice?t('voiceMsg'):m.t)}
     return}
-  if(['edit','del','react'].includes(type)){const op={type,from,id:clip(o.id,20),t:clip(o.t,1500),e:clip(o.e,8),on:!!o.on,ts};if(!msgs.find(m=>m.id===op.id)){(pendOps[op.id]=pendOps[op.id]||[]).push(op);return}applyOp(op);saveM();sched();return}
+  if(['edit','del','react','opened'].includes(type)){const op={type,from,id:clip(o.id,20),t:clip(o.t,1500),e:clip(o.e,8),on:!!o.on,ts};if(!msgs.find(m=>m.id===op.id)){(pendOps[op.id]=pendOps[op.id]||[]).push(op);return}applyOp(op);saveM();sched();return}
   if(type==='pin'){S.pin=o.id?clip(o.id,20):null;saveS();sched();return}
   if(type==='ttl'){const v=Number(o.v)||0;if(v!==(S.ttl||0)||!msgs.find(m=>m.sys&&m.ts===ts)){S.ttl=v;saveS();sysMsg(ts,t('ttlSet')+(t('ttlOpts').find(x=>+x[0]===v)||['','?'])[1]+' · '+clip(o.n,24),'ttl'+ts)}return}
   if(type==='name'){const m=S.members.find(x=>x.id===from);if(m){m.n=clip(o.n,24);saveS();sched()}return}
@@ -467,6 +474,7 @@ function onChat(o,j){
 function sysMsg(ts,text,key){if(msgs.some(m=>m.id==='s'+key))return;msgs.push({id:'s'+key,sys:true,t:text,ts});saveM();sched()}
 function applyOp(op){const m=msgs.find(x=>x.id===op.id);if(!m)return;
   if(op.type==='edit'&&op.from===m.from&&!m.del){m.t=op.t;m.edited=true}
+  if(op.type==='opened'&&(op.from===me||m.from===me)){m.opened=true;if(m.from!==me){m.img=m.img?{once:true}:null}}
   if(op.type==='del'&&(op.from===m.from||op.from===S.admin)){m.del=true;m.t='';m.img=null;m.voice=null;m.rx=null}
   if(op.type==='react'&&!m.del){m.rx=m.rx||{};for(const e in m.rx){m.rx[e]=m.rx[e].filter(x=>x!==op.from);if(!m.rx[e].length)delete m.rx[e]}if(op.on&&RX.includes(op.e))(m.rx[op.e]=m.rx[op.e]||[]).push(op.from)}}
 
@@ -485,7 +493,7 @@ function dayLabel(ts){const d=new Date(ts),n=new Date(),y=new Date();y.setDate(n
   if(d.toDateString()===n.toDateString())return t('today');if(d.toDateString()===y.toDateString())return t('yesterday');
   return d.toLocaleDateString(lang,{day:'numeric',month:'long',year:d.getFullYear()===n.getFullYear()?undefined:'numeric'})}
 let shown=new Set();
-function preview(m){return m.del?t('deleted'):m.img?'📷 '+(m.t||t('photoMsg')):m.voice?'🎤 '+t('voiceMsg'):m.t}
+function preview(m){return m.del?t('deleted'):m.img&&m.img.once?'📷 '+t('onceMsg'):m.img?'📷 '+(m.t||t('photoMsg')):m.voice?'🎤 '+t('voiceMsg'):m.t}
 function render(){
   if(!S||S.status!=='member')return;
   const now=Date.now();
@@ -511,7 +519,8 @@ function render(){
     if(m.del)inner+=esc(t('deleted'));
     else{
       if(m.reply){const r=msgs.find(x=>x.id===m.reply);if(r)inner+='<span class="quote" data-go="'+esc(r.id)+'"><b style="color:'+nameColor(r.from)+'">'+esc(r.from===me?t('you'):r.n)+'</b>'+esc(preview(r))+'</span>'}
-      if(m.img)inner+='<span class="media" data-img="'+esc(m.id)+'"'+(m.img.w&&m.img.h?' style="aspect-ratio:'+(+m.img.w)+'/'+(+m.img.h)+'"':'')+'>'+(blobs[m.id]?'<img src="'+blobs[m.id]+'" alt="'+esc(t('photoMsg'))+'" width="'+(+m.img.w||300)+'" height="'+(+m.img.h||300)+'">':'<span class="ph">'+esc(blobs[m.id]===false?t('expired'):t('loading'))+'</span>')+'</span>';
+      if(m.img&&m.img.once){inner+=mine?'<span class="once done"><i aria-hidden="true">1</i>'+esc(t('onceMsg'))+' · '+esc(m.opened?t('onceOpened'):t('onceSent'))+'</span>':m.opened?'<span class="once done"><i aria-hidden="true">1</i>'+esc(t('onceMsg'))+' · '+esc(t('onceOpened'))+'</span>':'<span class="once go" data-once="'+esc(m.id)+'"><i aria-hidden="true">1</i>'+esc(t('onceMsg'))+' · '+esc(t('onceTap'))+'</span>'}
+      else if(m.img)inner+='<span class="media" data-img="'+esc(m.id)+'"'+(m.img.w&&m.img.h?' style="aspect-ratio:'+(+m.img.w)+'/'+(+m.img.h)+'"':'')+'>'+(blobs[m.id]?'<img src="'+blobs[m.id]+'" alt="'+esc(t('photoMsg'))+'" width="'+(+m.img.w||300)+'" height="'+(+m.img.h||300)+'">':'<span class="ph">'+esc(blobs[m.id]===false?t('expired'):t('loading'))+'</span>')+'</span>';
       if(m.voice)inner+=blobs[m.id]?'<audio controls preload="metadata" src="'+blobs[m.id]+'"></audio>':'<span class="ph" style="display:block;font-size:13px;color:var(--mute);padding:6px 0">🎤 '+esc(blobs[m.id]===false?t('expired'):t('loading'))+'</span>';
       if(m.t)inner+=hlText(linkify(m.t));
     }
@@ -524,7 +533,7 @@ function render(){
     h+='<div class="'+cls+'" data-id="'+esc(m.id)+'" tabindex="0" role="button" aria-haspopup="dialog">'+inner+'</div>';
   }
   shown=fresh;$('list').innerHTML=h;
-  for(const m of list){if((m.img||m.voice)&&blobs[m.id]===undefined)loadMedia(m)}
+  for(const m of list){if((m.img&&!m.img.once||m.voice)&&blobs[m.id]===undefined)loadMedia(m)}
   if(atBottom||jumpNext){w.scrollTop=w.scrollHeight;jumpNext=false;atBottom=true}
   const p=S.pin&&msgs.find(m=>m.id===S.pin&&!m.del);$('pinbar').hidden=!p;if(p){$('pinGo').innerHTML='<b>'+esc(t('pinned'))+'</b>'+esc(preview(p))}
   fabUI();header();markSeen();
@@ -659,16 +668,32 @@ $('dAct').addEventListener('click',async e=>{const d=$('dAct');if(e.target===d){
 $('fEdit').addEventListener('submit',e=>{if(e.submitter&&e.submitter.value==='cancel')return;const v=$('editIn').value.trim();const m=msgs.find(x=>x.id===actId);if(!v||!m||v===m.t)return;applyOp({type:'edit',from:me,id:m.id,t:v});saveM();sched();sendChat({type:'edit',id:m.id,t:v}).catch(()=>toast(t('upFail')))});
 
 let lp=null;
-$('list').addEventListener('click',e=>{if(e.target.closest('a,audio'))return;
+let lpT=null,lpDone=false,lpX=0,lpY=0;
+$('list').addEventListener('pointerdown',e=>{const el=e.target.closest('.msg');if(!el||e.button>0)return;lpDone=false;lpX=e.clientX;lpY=e.clientY;clearTimeout(lpT);lpT=setTimeout(()=>{lpDone=true;if(navigator.vibrate)try{navigator.vibrate(15)}catch(_){}openAct(el.dataset.id)},480)});
+for(const ev of ['pointerup','pointercancel','pointerleave'])$('list').addEventListener(ev,()=>clearTimeout(lpT));
+$('list').addEventListener('pointermove',e=>{if(Math.abs(e.clientX-lpX)+Math.abs(e.clientY-lpY)>10)clearTimeout(lpT)});
+$('list').addEventListener('contextmenu',e=>{const el=e.target.closest('.msg');if(!el)return;e.preventDefault();if(!lpDone)openAct(el.dataset.id);lpDone=true});
+$('list').addEventListener('click',e=>{if(lpDone){lpDone=false;e.preventDefault();return}if(e.target.closest('a,audio'))return;
+  const on=e.target.closest('[data-once]');if(on){openOnce(on.dataset.once);return}
   const q=e.target.closest('[data-go]');if(q){goTo(q.dataset.go);return}
-  const im=e.target.closest('[data-img]');if(im&&blobs[im.dataset.img]){$('viewImg').src=blobs[im.dataset.img];$('viewer').hidden=false;$('viewX').focus();return}
+  const im=e.target.closest('[data-img]');if(im&&blobs[im.dataset.img]){openViewer(im.dataset.img,blobs[im.dataset.img],false);return}
   const el=e.target.closest('.msg');if(el)openAct(el.dataset.id)});
 $('list').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('msg')){e.preventDefault();openAct(e.target.dataset.id)}});
 function goTo(id){searchQ='';$('searchbar').hidden=true;render();const el=$('list').querySelector('[data-id="'+CSS.escape(id)+'"]');if(el){el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),1600)}}
 $('pinGo').onclick=()=>S.pin&&goTo(S.pin);
 $('pinX').onclick=()=>{S.pin=null;saveS();sched();sendChat({type:'pin',id:null}).catch(()=>{})};
-$('viewX').onclick=()=>{$('viewer').hidden=true};$('viewer').addEventListener('click',e=>{if(e.target.id==='viewer')$('viewer').hidden=true});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('viewer').hidden)$('viewer').hidden=true});
+let viewId=null,viewOnce=false;
+function openViewer(id,src,once){viewId=id;viewOnce=once;$('viewImg').src=src;$('viewOpt').hidden=once;$('viewNote').hidden=!once;$('viewNote').textContent=t('onceNote');$('viewer').hidden=false;$('viewX').focus()}
+function closeViewer(){if($('viewer').hidden)return;$('viewer').hidden=true;const src=$('viewImg').src;$('viewImg').removeAttribute('src');
+  if(viewOnce){if(src.startsWith('blob:'))URL.revokeObjectURL(src);const m=msgs.find(x=>x.id===viewId);if(m){applyOp({type:'opened',from:me,id:m.id});saveM();render();sendChat({type:'opened',id:m.id}).catch(()=>{})}}
+  viewOnce=false}
+async function openOnce(id){const m=msgs.find(x=>x.id===id);if(!m||!m.img||!m.img.url||m.opened)return;
+  try{const r=await fetch(m.img.url);if(!r.ok)throw 0;const k=await AES(b64u.dec(m.img.k));const buf=await unsealBytes(k,await r.arrayBuffer());openViewer(id,URL.createObjectURL(new Blob([buf],{type:'image/jpeg'})),true)}
+  catch(e){toast(t('expired'));applyOp({type:'opened',from:me,id});saveM();sched()}}
+$('viewX').onclick=closeViewer;$('viewer').addEventListener('click',e=>{if(e.target.id==='viewer')closeViewer()});
+$('viewImg').addEventListener('contextmenu',e=>{if(viewOnce)e.preventDefault()});
+$('viewOpt').onclick=()=>{const id=viewId;closeViewer();openAct(id)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('viewer').hidden)closeViewer()});
 
 function setReply(id){replyTo=id;const m=id&&msgs.find(x=>x.id===id);$('replybox').hidden=!m;if(m)$('replyQ').innerHTML='<b style="color:'+nameColor(m.from)+'">'+esc(m.from===me?t('you'):m.n)+'</b>'+esc(preview(m))}
 $('replyX').onclick=()=>setReply(null);
@@ -690,15 +715,24 @@ $('wall').addEventListener('scroll',()=>{const w=$('wall');const ab=w.scrollHeig
 
 /* ---------- fotos ---------- */
 async function upload(bytes){const r=await fetch(SERVER+chatTopic+'f',{method:'PUT',body:new Blob([bytes]),headers:{'Filename':'o.bin'}});if(!r.ok)throw new Error(r.status);const j=await r.json();const u=j&&j.attachment&&j.attachment.url;if(typeof u!=='string'||!u.startsWith(SERVER+'file/'))throw new Error('url');return u}
+let pend=null;
 $('fileIn').onchange=async()=>{const f=$('fileIn').files[0];$('fileIn').value='';if(!f)return;if(f.size>25e6){toast(t('tooBig'));return}
   try{const bmp=await createImageBitmap(f);const sc=Math.min(1,1280/Math.max(bmp.width,bmp.height));const w=Math.round(bmp.width*sc),h=Math.round(bmp.height*sc);
     const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(bmp,0,0,w,h);
-    const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.78));const buf=await blob.arrayBuffer();
-    const id=uid(),raw=rnd(32),key=await AES(raw);idb.put(id,buf);blobs[id]=URL.createObjectURL(blob);
-    const cap=ta.value.trim().slice(0,1500);ta.value='';grow();
-    const m={id,from:me,n:S.name,t:cap,ts:Date.now(),reply:replyTo,exp:S.ttl?Date.now()+S.ttl:0,img:{url:'',k:b64u.enc(raw),w,h},st:'p'};setReply(null);msgs.push(m);toBottom();
-    try{m.img.url=await upload(await sealBytes(key,buf));saveM();sendMsg(m)}catch(e){m.st='f';sched();toast(t('upFail'))}
+    const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.78));if(!blob)throw 0;
+    if(pend&&pend.url)URL.revokeObjectURL(pend.url);pend={blob,w,h,url:URL.createObjectURL(blob)};
+    $('photoPrev').src=pend.url;$('photoPrev').width=w;$('photoPrev').height=h;$('photoCap').value=ta.value.trim();$('swOnce').setAttribute('aria-checked','false');$('dPhoto').showModal();
   }catch(e){toast(t('upFail'))}};
+$('swOnce').onclick=()=>{const b=$('swOnce');b.setAttribute('aria-checked',String(b.getAttribute('aria-checked')!=='true'))};
+$('dPhoto').addEventListener('close',()=>{$('photoPrev').removeAttribute('src')});
+$('fPhoto').addEventListener('submit',async e=>{if(!pend||(e.submitter&&e.submitter.value==='cancel')){if(pend)URL.revokeObjectURL(pend.url);pend=null;return}
+  const p=pend;pend=null;const once=$('swOnce').getAttribute('aria-checked')==='true';
+  try{const buf=await p.blob.arrayBuffer();const id=uid(),raw=rnd(32),key=await AES(raw);
+    if(once)URL.revokeObjectURL(p.url);else{idb.put(id,buf);blobs[id]=p.url}
+    const cap=$('photoCap').value.trim().slice(0,1500);if(cap===ta.value.trim()){ta.value='';grow()}
+    const m={id,from:me,n:S.name,t:cap,ts:Date.now(),reply:replyTo,exp:S.ttl?Date.now()+S.ttl:0,img:{url:'',k:b64u.enc(raw),w:p.w,h:p.h,once},st:'p'};setReply(null);msgs.push(m);toBottom();
+    try{m.img.url=await upload(await sealBytes(key,buf));saveM();sendMsg(m)}catch(err){m.st='f';sched();toast(t('upFail'))}
+  }catch(err){toast(t('upFail'))}});
 
 /* ---------- notas de voz ---------- */
 let rec=null,recChunks=[],recStart=0,recTimer=null,recCancel=false;
