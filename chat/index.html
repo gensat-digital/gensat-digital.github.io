@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0d3b3a">
+<title>Chat privado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: tranquilo, privado, cercano; como una conversación de bolsillo.
+IDEA: un cuaderno de mensajes compartido por un enlace; sin fotos ni cuentas.
+PICTURE: la conversación misma, con burbujas sobre un fondo verde profundo con trama suave.
+COLOUR and TYPE: verde petróleo #0d3b3a, menta #c9f2d9 para mis mensajes, acento coral #ff7a59; Plus Jakarta Sans.
+LAYOUT: barra superior fija, mensajes al centro (máx. 760px), caja de escribir abajo; pantallas de bienvenida en una columna.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#e9efe9,#0b1514);--paper:light-dark(#ffffff,#13211f);--ink:light-dark(#10201e,#e6f0ec);
+--mute:light-dark(#5b6e6a,#93a8a2);--top:#0d3b3a;--mine:light-dark(#c9f2d9,#1f5245);--theirs:light-dark(#ffffff,#1a2b29);
+--acc:#ff7a59;--line:light-dark(#d5e0da,#22332f);--dot:light-dark(rgba(13,59,58,.07),rgba(201,242,217,.05))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+header{background:var(--top);color:#eafaf1;padding:calc(10px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.mark{width:40px;height:40px;flex:none;border-radius:12px;background:#145150;display:grid;place-items:center}
+.ttl{flex:1;line-height:1.25}
+.ttl b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl span{font-size:13px;color:#a9d6c4;display:flex;align-items:center;gap:6px}
+.led{width:8px;height:8px;border-radius:50%;background:#f3c14b;flex:none}
+.led.on{background:#5ee08f}.led.off{background:#ff7a59}
+.hb{min-width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:#eafaf1;cursor:pointer;display:inline-grid;place-items:center;padding:0 10px;font-size:14px;font-weight:700}
+.hb:hover{background:#145150}
+main{flex:1;display:flex;flex-direction:column;min-height:0}
+.wall{flex:1;overflow-y:auto;background-color:var(--bg);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.4px);background-size:18px 18px;padding:18px max(12px,4vw) 12px}
+.list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:6px}
+.day{align-self:center;font-size:13px;color:var(--mute);background:var(--paper);border-radius:10px;padding:3px 12px;margin:10px 0 4px}
+.note{align-self:center;max-width:520px;text-align:center;font-size:13px;color:var(--mute);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.msg{max-width:min(78%,560px);padding:7px 11px 6px;border-radius:14px;background:var(--theirs);box-shadow:0 1px 1px rgba(0,0,0,.08);align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.me{align-self:flex-end;background:var(--mine);border-bottom-right-radius:4px}
+.msg:not(.me){border-bottom-left-radius:4px}
+.who{display:block;font-size:13px;font-weight:700;margin-bottom:1px}
+.meta{display:block;text-align:right;font-size:12px;color:var(--mute);margin-top:2px;white-space:nowrap}
+.msg.pend .meta::after{content:" ·  …"}
+.msg.fail{outline:1px solid var(--acc)}
+.new{animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.new{animation:none}}
+.empty{text-align:center;color:var(--mute);margin:12vh auto 0;max-width:340px}
+form.bar{display:flex;gap:8px;align-items:flex-end;padding:10px max(12px,4vw) calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
+.bar .in{max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:flex-end;width:100%}
+textarea{flex:1;resize:none;border:1px solid var(--line);background:var(--bg);border-radius:22px;padding:11px 16px;font-size:16px;line-height:1.35;max-height:140px;min-height:46px}
+.send{width:48px;height:48px;flex:none;border-radius:50%;border:0;background:var(--top);color:#fff;cursor:pointer;display:grid;place-items:center}
+.send:disabled{opacity:.45;cursor:default}
+.screen{flex:1;display:grid;place-items:center;padding:28px max(16px,5vw);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.4px);background-size:18px 18px}
+.card{width:100%;max-width:440px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px 24px;box-shadow:0 12px 40px rgba(13,59,58,.12)}
+.card h1{font-size:clamp(28px,6vw,38px);line-height:1.08;margin:14px 0 10px;text-wrap:balance}
+.card p{color:var(--mute);margin:0 0 18px}
+.pic{height:130px;border-radius:16px;background:var(--top);position:relative;overflow:hidden}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.field{width:100%;height:50px;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:0 14px;font-size:16px}
+.row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.btn{width:100%;min-height:50px;border-radius:14px;border:0;background:var(--top);color:#fff;font-weight:700;padding:0 20px;cursor:pointer;flex:1;font-size:16px}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.acc{background:var(--acc);color:#1b0d08}
+.small{font-size:13px;color:var(--mute);margin-top:14px}
+.link{display:flex;gap:8px;margin:6px 0 4px}
+.link input{flex:1;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px;font-size:14px}
+dialog{border:0;border-radius:20px;padding:0;background:var(--paper);color:var(--ink);width:min(440px,calc(100% - 28px));box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(5,20,19,.55)}
+dialog .card{border:0;box-shadow:none}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#10201e;color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" fill="#c9f2d9"/><circle cx="9" cy="9.5" r="1.2" fill="#0d3b3a"/><circle cx="12" cy="9.5" r="1.2" fill="#0d3b3a"/><circle cx="15" cy="9.5" r="1.2" fill="#0d3b3a"/></svg></div>
+  <div class="ttl"><b id="hTitle">Chat privado</b><span><i class="led" id="led" aria-hidden="true"></i><span id="hSub">…</span></span></div>
+  <button class="hb" id="bShare" type="button" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span class="sr" id="bShareL">Invitar</span></button>
+  <button class="hb" id="bName" type="button" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span class="sr" id="bNameL">Cambiar nombre</span></button>
+  <button class="hb" id="bLang" type="button" aria-label="English">EN</button>
+</header>
+
+<main>
+  <!-- Pantalla de inicio: crear un chat -->
+  <section class="screen" id="sHome" hidden>
+    <div class="card">
+      <div class="pic" aria-hidden="true"><svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#145150"/><stop offset="1" stop-color="#0d3b3a"/></linearGradient></defs><rect width="400" height="130" fill="url(#g)"/><rect x="40" y="24" rx="16" width="170" height="38" fill="#ffffff"/><rect x="58" y="38" rx="5" width="110" height="10" fill="#cfdcd7"/><rect x="190" y="70" rx="16" width="170" height="38" fill="#c9f2d9"/><rect x="208" y="84" rx="5" width="120" height="10" fill="#7fbf9e"/><circle cx="340" cy="34" r="14" fill="#ff7a59"/><path d="M334 34l4 4 8-8" stroke="#1b0d08" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+      <h1 id="tHomeH">Un chat privado, con solo un enlace</h1>
+      <p id="tHomeP">Crea una conversación, comparte el enlace y hablen desde cualquier país. Sin cuentas, sin fotos, sin instalar nada.</p>
+      <button class="btn" id="bCreate" type="button">Crear chat nuevo</button>
+      <p class="small" id="tHomeS">Los mensajes van cifrados: solo quien tiene el enlace puede leerlos.</p>
+    </div>
+  </section>
+
+  <!-- Chat -->
+  <section id="sChat" hidden style="flex:1;display:flex;flex-direction:column;min-height:0">
+    <div class="wall" id="wall" aria-live="polite">
+      <div class="list" id="list"></div>
+    </div>
+    <form class="bar" id="fSend" autocomplete="off">
+      <div class="in">
+        <label class="sr" for="txt" id="tTxtL">Mensaje</label>
+        <textarea id="txt" rows="1" maxlength="1500" placeholder="Escribe un mensaje" enterkeyhint="send"></textarea>
+        <button class="send" id="bSend" type="submit" disabled><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg><span class="sr" id="tSendL">Enviar</span></button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<!-- Elegir nombre -->
+<dialog id="dName">
+  <form class="card" id="fName" method="dialog">
+    <h1 id="tNameH" style="font-size:28px">¿Cómo te llamamos?</h1>
+    <p id="tNameP">Usa el nombre que quieras, puede ser anónimo. La otra persona lo verá sobre tus mensajes.</p>
+    <label for="nameIn" id="tNameL">Tu nombre en este chat</label>
+    <input class="field" id="nameIn" maxlength="24" required autocomplete="off" spellcheck="false">
+    <div class="row"><button class="btn alt" id="bRand" type="button">Otro al azar</button><button class="btn" id="bNameOk" type="submit">Entrar</button></div>
+  </form>
+</dialog>
+
+<!-- Invitar -->
+<dialog id="dShare">
+  <div class="card">
+    <h1 id="tShareH" style="font-size:28px">Invita a alguien</h1>
+    <p id="tShareP">Envía este enlace. Quien lo abra podrá leer y escribir en este chat, desde cualquier teléfono o computadora.</p>
+    <div class="link"><label class="sr" for="linkIn">Enlace</label><input id="linkIn" readonly></div>
+    <div class="row"><button class="btn" id="bCopy" type="button">Copiar enlace</button><a class="btn acc" id="bWa" href="#" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none">WhatsApp</a></div>
+    <div class="row"><button class="btn alt" id="bShareClose" type="button">Cerrar</button></div>
+    <p class="small" id="tShareS">Cuida el enlace: es la llave del chat.</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const T={
+ es:{title:'Chat privado',homeH:'Un chat privado, con solo un enlace',homeP:'Crea una conversación, comparte el enlace y hablen desde cualquier país. Sin cuentas, sin fotos, sin instalar nada.',create:'Crear chat nuevo',homeS:'Los mensajes van cifrados: solo quien tiene el enlace puede leerlos.',
+  nameH:'¿Cómo te llamamos?',nameP:'Usa el nombre que quieras, puede ser anónimo. La otra persona lo verá sobre tus mensajes.',nameL:'Tu nombre en este chat',rand:'Otro al azar',enter:'Entrar',
+  shareH:'Invita a alguien',shareP:'Envía este enlace. Quien lo abra podrá leer y escribir en este chat, desde cualquier teléfono o computadora.',copy:'Copiar enlace',close:'Cerrar',shareS:'Cuida el enlace: es la llave del chat.',
+  invite:'Invitar',rename:'Cambiar nombre',msg:'Mensaje',ph:'Escribe un mensaje',send:'Enviar',
+  on:'Conectado',conn:'Conectando…',off:'Sin conexión, reintentando…',copied:'Enlace copiado',copyFail:'Mantén pulsado el enlace para copiarlo',
+  note:'Cifrado de extremo a extremo. El servidor guarda los mensajes hasta 12 horas; cada dispositivo conserva su propia copia.',
+  empty:'Todavía no hay mensajes. Toca el ícono de enlace para invitar a alguien.',today:'Hoy',yesterday:'Ayer',
+  you:'Tú',failed:'No se envió. Toca para reintentar.',bad:'Este enlace está incompleto. Pide el enlace completo.',wa:'Hablemos por este chat privado: ',newMsg:'Nuevo mensaje',youAre:'Eres',
+  animals:['Colibrí','Jaguar','Cóndor','Delfín','Lince','Búho','Tucán','Zorro','Halcón','Manatí','Puma','Gacela'],adj:['azul','sereno','veloz','alegre','curioso','valiente','tranquilo','brillante']},
+ en:{title:'Private chat',homeH:'A private chat, with just a link',homeP:'Start a conversation, share the link and talk from any country. No accounts, no photos, nothing to install.',create:'Start a new chat',homeS:'Messages are encrypted: only people with the link can read them.',
+  nameH:'What should we call you?',nameP:'Use any name you like, it can be anonymous. The other person will see it above your messages.',nameL:'Your name in this chat',rand:'Another random one',enter:'Join',
+  shareH:'Invite someone',shareP:'Send this link. Whoever opens it can read and write in this chat, from any phone or computer.',copy:'Copy link',close:'Close',shareS:'Keep the link safe: it is the key to the chat.',
+  invite:'Invite',rename:'Change name',msg:'Message',ph:'Type a message',send:'Send',
+  on:'Connected',conn:'Connecting…',off:'Offline, retrying…',copied:'Link copied',copyFail:'Press and hold the link to copy it',
+  note:'End-to-end encrypted. The server keeps messages for up to 12 hours; each device keeps its own copy.',
+  empty:'No messages yet. Tap the link icon to invite someone.',today:'Today',yesterday:'Yesterday',
+  you:'You',failed:'Not sent. Tap to retry.',bad:'This link is incomplete. Ask for the full link.',wa:'Let\'s talk on this private chat: ',newMsg:'New message',youAre:'You are',
+  animals:['Hummingbird','Jaguar','Condor','Dolphin','Lynx','Owl','Toucan','Fox','Hawk','Manatee','Puma','Gazelle'],adj:['Blue','Calm','Swift','Happy','Curious','Brave','Quiet','Bright']}
+};
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get('chat.lang',(navigator.language||'es').toLowerCase().startsWith('es')?'es':'en');
+const t=k=>T[lang][k];
+const SERVER='https://ntfy.sh/';
+const b64u={enc:b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
+ dec:s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}};
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+let me=store.get('chat.me',null);if(!me){me=b64u.enc(rnd(9));store.set('chat.me',me)}
+
+let room=null,key=null,name='',msgs=[],lastId='',es=null,retry=0,unread=0,pending={};
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  const map={tHomeH:'homeH',tHomeP:'homeP',bCreate:'create',tHomeS:'homeS',tNameH:'nameH',tNameP:'nameP',tNameL:'nameL',bRand:'rand',bNameOk:'enter',tShareH:'shareH',tShareP:'shareP',bCopy:'copy',bShareClose:'close',tShareS:'shareS',bShareL:'invite',bNameL:'rename',tTxtL:'msg',tSendL:'send'};
+  for(const id in map)$(id).textContent=t(map[id]);
+  $('txt').placeholder=t('ph');
+  $('bLang').textContent=lang==='es'?'EN':'ES';$('bLang').setAttribute('aria-label',lang==='es'?'English':'Español');
+  $('bShare').setAttribute('aria-label',t('invite'));$('bName').setAttribute('aria-label',t('rename'));
+  if(room){render();setStatus(curStatus)}else{$('hTitle').textContent=t('title');$('hSub').textContent=''}
+  document.title=t('title');
+}
+function randName(){const a=t('animals'),j=t('adj'),x=a[rnd(1)[0]%a.length],y=j[rnd(1)[0]%j.length];return lang==='es'?x+' '+y:y+' '+x}
+let toastT;function toast(s){const el=$('toast');el.textContent=s;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2200)}
+let curStatus='conn';
+function setStatus(s){curStatus=s;$('led').className='led'+(s==='on'?' on':s==='off'?' off':'');$('hSub').textContent=(name?t('youAre')+' '+name+' · ':'')+t(s)}
+
+/* ---------- cifrado ---------- */
+async function importKey(raw){return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt'])}
+async function seal(obj){const iv=rnd(12);const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(obj)));return 'v1.'+b64u.enc(iv)+'.'+b64u.enc(ct)}
+async function open(s){const p=String(s).split('.');if(p.length!==3||p[0]!=='v1')return null;try{const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u.dec(p[1])},key,b64u.dec(p[2]));return JSON.parse(new TextDecoder().decode(pt))}catch(e){return null}}
+
+/* ---------- vistas ---------- */
+function showHome(){$('sHome').hidden=false;$('sChat').hidden=true;$('bShare').hidden=true;$('bName').hidden=true;setStatusIdle()}
+function setStatusIdle(){$('hTitle').textContent=t('title');$('hSub').textContent='';$('led').className='led on'}
+function link(){return location.origin+location.pathname+'#'+room+'.'+b64u.enc(keyRaw)}
+let keyRaw=null;
+
+$('bCreate').onclick=()=>{const r=b64u.enc(rnd(12)),k=b64u.enc(rnd(32));location.hash=r+'.'+k};
+
+async function enter(){
+  const h=location.hash.slice(1),m=/^([A-Za-z0-9_-]{16})\.([A-Za-z0-9_-]{43})$/.exec(h);
+  if(es){es.close();es=null}
+  if(!h){room=null;showHome();return}
+  if(!m){room=null;showHome();toast(t('bad'));return}
+  room=m[1];keyRaw=b64u.dec(m[2]);key=await importKey(keyRaw);
+  msgs=store.get('chat.m.'+room,[]);lastId=store.get('chat.l.'+room,'');name=store.get('chat.n.'+room,'');
+  $('sHome').hidden=true;$('sChat').hidden=false;$('bShare').hidden=false;$('bName').hidden=false;
+  $('hTitle').textContent=t('title');render(true);connect();
+  if(!name)askName();else setStatus(curStatus);
+}
+function askName(){$('nameIn').value=name||randName();$('dName').showModal();setTimeout(()=>{$('nameIn').select()},50)}
+$('bRand').onclick=()=>{$('nameIn').value=randName();$('nameIn').focus()};
+$('fName').addEventListener('submit',e=>{const v=$('nameIn').value.trim().replace(/\s+/g,' ').slice(0,24);if(!v){e.preventDefault();return}name=v;store.set('chat.n.'+room,name);setStatus(curStatus);setTimeout(()=>$('txt').focus(),60)});
+$('dName').addEventListener('cancel',e=>{if(!name)e.preventDefault()});
+$('bName').onclick=askName;
+$('bShare').onclick=()=>{const l=link();$('linkIn').value=l;$('bWa').href='https://wa.me/?text='+encodeURIComponent(t('wa')+l);$('dShare').showModal()};
+$('bShareClose').onclick=()=>$('dShare').close();
+$('bCopy').onclick=async()=>{const l=$('linkIn').value;try{await navigator.clipboard.writeText(l);toast(t('copied'))}catch(e){$('linkIn').select();try{document.execCommand('copy')?toast(t('copied')):toast(t('copyFail'))}catch(_){toast(t('copyFail'))}}};
+$('bLang').onclick=()=>{lang=lang==='es'?'en':'es';store.set('chat.lang',lang);applyLang()};
+
+/* ---------- mensajes ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dayLabel(ts){const d=new Date(ts),n=new Date(),y=new Date();y.setDate(n.getDate()-1);
+  if(d.toDateString()===n.toDateString())return t('today');if(d.toDateString()===y.toDateString())return t('yesterday');
+  return d.toLocaleDateString(lang==='es'?'es':'en',{day:'numeric',month:'long',year:d.getFullYear()===n.getFullYear()?undefined:'numeric'})}
+const hm=ts=>new Date(ts).toLocaleTimeString(lang==='es'?'es':'en',{hour:'numeric',minute:'2-digit'});
+let renderedIds=new Set();
+function render(jump){
+  const w=$('wall'),atEnd=w.scrollHeight-w.scrollTop-w.clientHeight<80;
+  msgs.sort((a,b)=>a.ts-b.ts);
+  let h='<div class="note">'+esc(t('note'))+'</div>',lastDay='';
+  if(!msgs.length)h+='<p class="empty">'+esc(t('empty'))+'</p>';
+  const fresh=new Set();
+  for(const m of msgs){
+    const dl=dayLabel(m.ts);if(dl!==lastDay){h+='<div class="day">'+esc(dl)+'</div>';lastDay=dl}
+    const mine=m.from===me,cls='msg'+(mine?' me':'')+(m.st==='p'?' pend':'')+(m.st==='f'?' fail':'')+(renderedIds.has(m.id)||jump?'':' new');
+    fresh.add(m.id);
+    h+='<div class="'+cls+'" data-id="'+esc(m.id)+'"'+(m.st==='f'?' role="button" tabindex="0" title="'+esc(t('failed'))+'"':'')+'>'+(mine?'':'<span class="who" style="color:'+hue(m.from)+'">'+esc(m.n)+'</span>')+esc(m.t)+'<span class="meta">'+(m.st==='f'?esc(t('failed'))+' · ':'')+esc(hm(m.ts))+'</span></div>';
+  }
+  renderedIds=fresh;$('list').innerHTML=h;
+  if(jump||atEnd)w.scrollTop=w.scrollHeight;
+}
+function hue(id){let x=0;for(const c of String(id))x=(x*31+c.charCodeAt(0))>>>0;const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';return 'hsl('+(x%360)+' 60% '+(dark?'70%':'32%')+')'}
+function save(){if(msgs.length>2000)msgs=msgs.slice(-2000);store.set('chat.m.'+room,msgs.filter(m=>m.st!=='p'))}
+
+function add(m){const i=msgs.findIndex(x=>x.id===m.id);if(i>=0){msgs[i]={...msgs[i],...m,st:undefined}}else msgs.push(m);save();render()}
+
+async function post(m){
+  m.st='p';render();
+  try{
+    const body=await seal({id:m.id,from:m.from,n:m.n,t:m.t,ts:m.ts});
+    const r=await fetch(SERVER+'gsc-'+room,{method:'POST',body,headers:{'Cache':'yes'}});
+    if(!r.ok)throw new Error(r.status);
+    if(m.st==='p'){m.st=undefined;save();render()}
+  }catch(e){m.st='f';render()}
+}
+$('fSend').addEventListener('submit',e=>{e.preventDefault();const v=$('txt').value.trim();if(!v||!room)return;
+  if(!name){askName();return}
+  const m={id:b64u.enc(rnd(9)),from:me,n:name,t:v.slice(0,1500),ts:Date.now()};msgs.push(m);$('txt').value='';grow();$('bSend').disabled=true;post(m);
+  $('wall').scrollTop=$('wall').scrollHeight});
+$('list').addEventListener('click',e=>{const el=e.target.closest('.msg.fail');if(!el)return;const m=msgs.find(x=>x.id===el.dataset.id);if(m)post(m)});
+$('list').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.msg.fail')){e.preventDefault();e.target.click()}});
+const ta=$('txt');function grow(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,140)+'px'}
+ta.addEventListener('input',()=>{grow();$('bSend').disabled=!ta.value.trim()});
+ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();$('fSend').requestSubmit()}});
+
+/* ---------- conexión en tiempo real ---------- */
+function connect(){
+  if(es)es.close();setStatus('conn');
+  const url=SERVER+'gsc-'+room+'/sse?since='+(lastId||'all');
+  es=new EventSource(url);const mine=es;
+  const onData=async ev=>{if(es!==mine||!ev.data)return;let j;try{j=JSON.parse(ev.data)}catch(e){return}
+    if(curStatus!=='on'){setStatus('on');retry=0}
+    if(j.event!=='message'||typeof j.message!=='string')return;
+    lastId=j.id;store.set('chat.l.'+room,lastId);
+    const o=await open(j.message);if(!o||typeof o.t!=='string'||typeof o.id!=='string')return;
+    const m={id:o.id.slice(0,20),from:String(o.from||'').slice(0,20),n:String(o.n||'?').slice(0,24),t:o.t.slice(0,1500),ts:Number(o.ts)||j.time*1000};
+    const isNew=!msgs.some(x=>x.id===m.id);add(m);
+    if(isNew&&m.from!==me&&document.hidden){unread++;document.title='('+unread+') '+t('newMsg')}
+  };
+  es.onmessage=onData;es.addEventListener('open',e=>{if(es===mine){setStatus('on');retry=0}});
+  es.addEventListener('keepalive',onData);
+  es.onerror=()=>{if(es!==mine)return;es.close();es=null;retry=Math.min(retry+1,6);setStatus(retry>2?'off':'conn');setTimeout(()=>{if(!es&&room)connect()},1000*2**retry)};
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){unread=0;document.title=t('title');if(room&&!es)connect()}});
+addEventListener('hashchange',enter);
+addEventListener('online',()=>{if(room)connect()});
+applyLang();enter();
+}
+</script>
+</body>
+</html>
