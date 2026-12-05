@@ -1,10 +1,11 @@
 # TABLERO · Claude Code de GENSAT (web y demos)
 
-Última actualización: 30 de noviembre de 2026
+Última actualización: 5 de diciembre de 2026
 
 ## En curso
 | Fecha | Tarea | Sesión | Estado |
 |---|---|---|---|
+| 2026-12-05 | Chat **Oculto** (`oculto/`): sala de espera con aprobación del creador, quitar personas, responder, reacciones, editar/borrar, fijar, fotos, notas de voz, visto, en línea, temporales, búsqueda | GENSAT · Chat privado | Listo en rama (PR #44), esperando orden de Yeison para publicar. Falta prueba real con ntfy.sh después de publicar |
 | 2026-11-22 | Mejoras de la web | GENSAT · Web | Esperando respuesta de Yeison |
 | 2026-11-21 | Reels diarios (rama `videos`) | GENSAT · Reels diarios | Tarea diaria activa |
 | 2026-11-26 | Canal ¿Sabías Que? | GENSAT · Canal ¿Sabías Que? | En curso |
