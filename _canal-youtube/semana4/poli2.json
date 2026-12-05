@@ -1,0 +1,6 @@
+{"tag":"DINERO EN USA · EN ESPAÑOL","handle":"@PlataClaraUSA1","accent":[46,204,113],"tail":0.4,
+"scenes":[
+{"say":"Mil seiscientos millones de dólares perdieron personas que contestaron esta llamada: un falso policía.","num":"$1,600","text":"MILLONES perdidos con falsos policías","visual":"po_hook"},
+{"say":"Te dice que tienes una orden de arresto, y que pagues ya para no ir preso.","text":"La amenaza","visual":"po_amenaza"},
+{"say":"Te pide tarjetas de regalo, criptomonedas o un mensajero. Y que no le cuentes a nadie.","text":"Las señales","visual":"po_pago"},
+{"say":"La policía nunca te cobra por teléfono: cuelga. Esa llamada ya costó mil seiscientos millones de dólares.","text":"Tu única acción","visual":"po_regla"}]}

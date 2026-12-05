@@ -1,0 +1,6 @@
+{"tag":"DINERO EN USA · EN ESPAÑOL","handle":"@PlataClaraUSA1","accent":[46,204,113],"tail":0.4,
+"scenes":[
+{"say":"Así te pueden robar cinco mil dólares en diez minutos: con una llamada de tu banco... que no es tu banco.","num":"$5,000","text":"en 10 minutos, con una llamada falsa","visual":"bk_hook"},
+{"say":"Primero llega una alerta de fraude. Luego te llama el supuesto departamento de fraude.","text":"El falso banco","visual":"bk_llamada"},
+{"say":"Te pide pasar tu dinero a una cuenta segura. Esa cuenta es del estafador.","text":"La cuenta segura","visual":"bk_cuenta"},
+{"say":"Cuelga, y llama tú al número de tu tarjeta. Porque esa llamada te puede robar cinco mil dólares en diez minutos.","text":"Tu única acción","visual":"bk_regla"}]}

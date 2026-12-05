@@ -18,7 +18,7 @@ def align(audio,text,path):
     body+=f"--{bnd}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"a.mp3\"\r\nContent-Type: audio/mpeg\r\n\r\n".encode()+open(audio,"rb").read()+f"\r\n--{bnd}--\r\n".encode()
     open(path,"w").write(post("/v1/forced-alignment",body,f"multipart/form-data; boundary={bnd}").decode())
 def dur(p): return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p]))
-GAP=0.25; TAIL=1.2
+GAP=0.25; TAIL=spec.get("tail",1.2)
 # 1) voz + alineacion
 t0=0.0; words=[]; parts=[]
 for i,sc in enumerate(spec["scenes"]):
