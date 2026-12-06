@@ -560,3 +560,55 @@ def po_regla(im,lt,t,acc):
     if lt>0.9: check(d,x,y+150,60)
     if lt>1.6: stamp(d,x,y+420,"CUELGA Y VERIFICA",(lt-1.6)/0.3,acc,48)
 SCENES.update({"po_hook":po_hook,"po_amenaza":po_amenaza,"po_pago":po_pago,"po_regla":po_regla,"po_cta":cta_bubbles(["SÍ","NO"])})
+# ---------- SMS de 2a persona (gancho en el fotograma 0) ----------
+def sms_phone(d,lt,t,acc,lines,link,col=RED):
+    cx,cy=540,1000; phone(d,cx,cy,560,900,acc)
+    s=1.0+0.03*math.sin(t*8)
+    d.rounded_rectangle([cx-250,cy-340,cx+250,cy-330+150+len(lines)*58],26,fill=WH)
+    d.text((cx-215,cy-295),"Mensaje · ahora",font=F(FB,28),fill=GR,anchor="lm")
+    for j,l in enumerate(lines): d.text((cx-225,cy-240+j*58),l,font=F(FB,40),fill=INK,anchor="lm")
+    d.text((cx-225,cy-240+len(lines)*58),link,font=F(FB,34),fill=(40,90,220),anchor="lm")
+    if lt>0.9:
+        hand(d,cx+40,cy+20+len(lines)*58+int(10*math.sin(t*6)),press=0)
+def pe_sms(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); sms_phone(d,lt,t,acc,["Peaje SIN PAGAR: $6.99.","Paga HOY o tendrás","una multa de $50."],"peaje-pagos.co/usa")
+def pe_web(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); browser(d,110,620,970,1260,"peaje-pagos.co/usa",RED)
+    ctext(d,540,780,"Pagar peaje: $6.99",F(FBL,58),INK)
+    for k,lab in enumerate(["Número de tarjeta","Fecha · CVV","Número de licencia"]):
+        a=ease((lt-0.2-k*0.3)/0.3)
+        if a>0: d.rounded_rectangle([200,870+k*100,880,940+k*100],16,fill=(235,238,242),outline=GR,width=3); d.text((230,905+k*100),lab,font=F(FB,32),fill=GR,anchor="lm")
+    if lt>1.4: stamp(d,540,1400,"ROBAN TUS DATOS",(lt-1.4)/0.3,RED,54)
+def alertas(d,lt,items):
+    for k,(org,txt) in enumerate(items):
+        a=back((lt-0.2-k*0.5)/0.4)
+        if a<=0.02: continue
+        s=min(a,1.05); y=760+k*300
+        d.rounded_rectangle([540-400*s,y-120*s,540+400*s,y+120*s],30,fill=(60,20,20),outline=RED,width=6)
+        ctext(d,540,y-45*s,org,F(FBL,72*s),WH); ctext(d,540,y+45*s,txt,F(FB,38*s),(255,220,220))
+def pe_alerta(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); alertas(d,lt,[("FTC","\"Probablemente es una estafa\""),("FBI","Alerta por mensajes de peaje falsos")])
+def pe_accion(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,950; phone(d,cx,cy,520,820,acc)
+    ctext(d,cx,cy-240,"Mensaje",F(FB,40),GR)
+    a=ease((lt-0.3)/0.6); d.rounded_rectangle([cx-220,cy-180,cx+220-400*a,cy-40],20,fill=(255,255,255,int(255*(1-a))))
+    ctext(d,cx,cy-110,"BORRADO" if a>0.9 else "",F(FBL,48),acc)
+    ctext(d,cx,cy+80,"Revisa en la página",F(FB,40),WH); ctext(d,cx,cy+140,"OFICIAL de tu peaje",F(FBL,44),acc)
+    if lt>1.0: stamp(d,cx,cy+330,"NO TOQUES EL LINK",(lt-1.0)/0.3,acc,46)
+SCENES.update({"pe_sms":pe_sms,"pe_web":pe_web,"pe_alerta":pe_alerta,"pe_accion":pe_accion})
+def ca_sms(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); sms_phone(d,lt,t,acc,["Ayuda a un niño a tener","regalo esta Navidad.","Dona aquí:"],"ayuda-ninos-navidad.com")
+def ca_senales(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA")
+    for k,txt in enumerate(["Nombre parecido a uno famoso","Pide tarjeta de regalo o cripto","Pide transferencia o efectivo"]):
+        a=ease((lt-0.2-k*0.5)/0.4)
+        if a<=0: continue
+        y=lerp(1500,740+k*190,a); d.rounded_rectangle([110,y-75,970,y+75],30,fill=(60,20,20),outline=RED,width=5)
+        flag(d,180,y+30,0.8); d.text((260,y),txt,font=F(FB,40),fill=(255,220,220),anchor="lm")
+def ca_alerta(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); alertas(d,lt,[("FBI","Alerta: estafas de caridad"),("1 dic 2026","en esta temporada de fiestas")])
+def ca_accion(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); browser(d,110,640,970,1140,"escribe tú la página",(30,140,80))
+    ctext(d,540,800,"Dona solo a quien",F(FBL,56),INK); ctext(d,540,880,"YA CONOCES",F(FBL,70),(30,140,80)); check(d,540,1010,55)
+    if lt>1.0: stamp(d,540,1330,"PAGA CON TARJETA O CHEQUE",(lt-1.0)/0.3,acc,42)
+SCENES.update({"ca_sms":ca_sms,"ca_senales":ca_senales,"ca_alerta":ca_alerta,"ca_accion":ca_accion})

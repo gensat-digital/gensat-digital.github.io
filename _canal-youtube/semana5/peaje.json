@@ -1,0 +1,6 @@
+{"tag":"DINERO EN USA · EN ESPAÑOL","handle":"@PlataClaraUSA1","accent":[46,204,113],"tail":0.3,
+"scenes":[
+{"say":"Te llega este mensaje: tienes un peaje sin pagar, y si no pagas hoy, te cobran una multa.","text":"¿Te llegó este mensaje?","visual":"pe_sms"},
+{"say":"El link te lleva a una página que parece oficial, y te pide tu tarjeta y tu licencia.","text":"La página falsa","visual":"pe_web"},
+{"say":"Es una estafa. La FTC y el FBI ya alertaron sobre estos mensajes.","text":"Es estafa","visual":"pe_alerta"},
+{"say":"No toques el link: bórralo, y revisa en la página oficial de tu peaje. Porque mañana...","text":"Tu única acción","visual":"pe_accion"}]}
