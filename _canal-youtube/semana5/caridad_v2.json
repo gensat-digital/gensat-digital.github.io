@@ -1,0 +1,6 @@
+{"tag":"DINERO EN USA · EN ESPAÑOL","handle":"@PlataClaraUSA1","accent":[46,204,113],"tail":0.3,
+"scenes":[
+{"say":"Te llega este mensaje: ayuda a un niño a tener regalo esta Navidad. Dona aquí.","text":"¿Te llegó este mensaje?","visual":"ca_sms"},
+{"say":"Tiene un nombre parecido al de una fundación famosa, y te pide pagar con tarjeta de regalo, cripto o transferencia.","text":"Las señales","visual":"ca_senales"},
+{"say":"Es la estafa de caridad sobre la que el FBI está alertando en estas fiestas.","text":"Es estafa","visual":"ca_alerta"},
+{"say":"Dona solo a quien ya conoces, escribiendo tú su página. Y si...","text":"Tu única acción","visual":"ca_accion"}]}

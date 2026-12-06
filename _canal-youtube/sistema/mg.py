@@ -569,11 +569,13 @@ def sms_phone(d,lt,t,acc,lines,link,col=RED):
     for j,l in enumerate(lines): d.text((cx-225,cy-240+j*58),l,font=F(FB,40),fill=INK,anchor="lm")
     d.text((cx-225,cy-240+len(lines)*58),link,font=F(FB,34),fill=(40,90,220),anchor="lm")
     if lt>0.9:
-        hand(d,cx+40,cy+20+len(lines)*58+int(10*math.sin(t*6)),press=0)
+        tx,ty=cx-80,cy-240+len(lines)*58+55; ph=(lt*1.5)%1
+        d.ellipse([tx-22,ty-22,tx+22,ty+22],fill=(255,255,255,170),outline=(40,90,220),width=4)
+        r=22+60*ph; d.ellipse([tx-r,ty-r,tx+r,ty+r],outline=(40,90,220,int(255*(1-ph))),width=5)
 def pe_sms(im,lt,t,acc):
-    d=ImageDraw.Draw(im,"RGBA"); sms_phone(d,lt,t,acc,["Peaje SIN PAGAR: $6.99.","Paga HOY o tendrás","una multa de $50."],"peaje-pagos.co/usa")
+    d=ImageDraw.Draw(im,"RGBA"); sms_phone(d,lt,t,acc,["Peaje SIN PAGAR: $6.99.","Paga HOY o tendrás","una multa de $50."],"pago-peaje-ejemplo.xyz")
 def pe_web(im,lt,t,acc):
-    d=ImageDraw.Draw(im,"RGBA"); browser(d,110,620,970,1260,"peaje-pagos.co/usa",RED)
+    d=ImageDraw.Draw(im,"RGBA"); browser(d,110,620,970,1260,"pago-peaje-ejemplo.xyz",RED)
     ctext(d,540,780,"Pagar peaje: $6.99",F(FBL,58),INK)
     for k,lab in enumerate(["Número de tarjeta","Fecha · CVV","Número de licencia"]):
         a=ease((lt-0.2-k*0.3)/0.3)
@@ -597,7 +599,7 @@ def pe_accion(im,lt,t,acc):
     if lt>1.0: stamp(d,cx,cy+330,"NO TOQUES EL LINK",(lt-1.0)/0.3,acc,46)
 SCENES.update({"pe_sms":pe_sms,"pe_web":pe_web,"pe_alerta":pe_alerta,"pe_accion":pe_accion})
 def ca_sms(im,lt,t,acc):
-    d=ImageDraw.Draw(im,"RGBA"); sms_phone(d,lt,t,acc,["Ayuda a un niño a tener","regalo esta Navidad.","Dona aquí:"],"ayuda-ninos-navidad.com")
+    d=ImageDraw.Draw(im,"RGBA"); sms_phone(d,lt,t,acc,["Ayuda a un niño a tener","regalo esta Navidad.","Dona aquí:"],"donar-ejemplo.xyz")
 def ca_senales(im,lt,t,acc):
     d=ImageDraw.Draw(im,"RGBA")
     for k,txt in enumerate(["Nombre parecido a uno famoso","Pide tarjeta de regalo o cripto","Pide transferencia o efectivo"]):
