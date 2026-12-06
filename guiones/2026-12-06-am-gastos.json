@@ -1,0 +1,4 @@
+{"hook":{"emoji":"💸❓","title":"¿A dónde se fue el <span class='g'>dinero</span>?","note1":"Entró: $4,200","note2":"Quedó: ¿$300? 😳","qT":"@dinero"},
+ "problem":{"t":"@gasolina","title":"Gasolina, materiales, comidas…","items":[{"label":"⛽ Gasolina","lines":["$60 lun","$45 mié","$70 vie"],"t":"@materiales"},{"label":"🍔 Comidas","lines":["$18","$22","$15 …"],"t":"@comidas"}],"verdict":{"text":"La ganancia desapareció 💸","t":"@ganancia"}},
+ "solution":{"t":"@con","title":"Con <span style='color:#f5b83d'>GENSAT</span>, sabes en qué se va tu dinero","panel":"Gastos por categoría · mes","cards":[{"label":"Materiales","value":"$1,380","t":"@gasto"},{"label":"Gasolina","value":"$520","t":"@celular"},{"label":"Comidas","value":"$310","t":"@categoría"}],"bars":[90,40,25,15,10,8],"chartT":"@categoría"},
+ "cta":{"t":"@escríbeme","button":"Escríbeme por WhatsApp"}}
