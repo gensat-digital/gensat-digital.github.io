@@ -614,3 +614,44 @@ def ca_accion(im,lt,t,acc):
     ctext(d,540,800,"Dona solo a quien",F(FBL,56),INK); ctext(d,540,880,"YA CONOCES",F(FBL,70),(30,140,80)); check(d,540,1010,55)
     if lt>1.0: stamp(d,540,1330,"PAGA CON TARJETA O CHEQUE",(lt-1.0)/0.3,acc,42)
 SCENES.update({"ca_sms":ca_sms,"ca_senales":ca_senales,"ca_alerta":ca_alerta,"ca_accion":ca_accion})
+# ---- semana 6: paquete falso (pk) y trabajo falso (tj) ----
+def pk_sms(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); sms_phone(d,lt,t,acc,["Tu PAQUETE no se pudo","entregar. Actualiza tu","dirección aquí:"],"paquete-ejemplo.xyz")
+def pk_web(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); browser(d,110,620,970,1260,"paquete-ejemplo.xyz",RED)
+    ctext(d,540,780,"Cargo de entrega: $1.99",F(FBL,54),INK)
+    for k,lab in enumerate(["Dirección","Número de tarjeta","Fecha · CVV"]):
+        a=ease((lt-0.2-k*0.3)/0.3)
+        if a>0: d.rounded_rectangle([200,870+k*100,880,940+k*100],16,fill=(235,238,242),outline=GR,width=3); d.text((230,905+k*100),lab,font=F(FB,32),fill=GR,anchor="lm")
+    if lt>1.4: stamp(d,540,1400,"ROBAN TU TARJETA",(lt-1.4)/0.3,RED,54)
+def pk_alerta(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); alertas(d,lt,[("CORREO DE EE. UU.","\"No te mandamos links\""),("FTC","Estafa de texto muy común")])
+def pk_accion(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,950; phone(d,cx,cy,520,820,acc)
+    ctext(d,cx,cy-240,"Mensaje",F(FB,40),GR)
+    a=ease((lt-0.3)/0.6); d.rounded_rectangle([cx-220,cy-180,cx+220-400*a,cy-40],20,fill=(255,255,255,int(255*(1-a))))
+    ctext(d,cx,cy-110,"BORRADO" if a>0.9 else "",F(FBL,48),acc)
+    ctext(d,cx,cy+80,"Busca tu rastreo en",F(FB,40),WH); ctext(d,cx,cy+140,"la página OFICIAL",F(FBL,44),acc)
+    if lt>1.0: stamp(d,cx,cy+330,"NO TOQUES EL LINK",(lt-1.0)/0.3,acc,46)
+SCENES.update({"pk_sms":pk_sms,"pk_web":pk_web,"pk_alerta":pk_alerta,"pk_accion":pk_accion})
+def tj_sms(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); sms_phone(d,lt,t,acc,["Hola, vimos tu perfil.","Gana $300 al día desde","casa. Escríbenos:"],"trabajo-casa-ejemplo.xyz")
+def tj_tareas(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,980; phone(d,cx,cy,560,880,acc)
+    ctext(d,cx,cy-330,"Tus tareas de hoy",F(FBL,44),WH)
+    for k in range(3):
+        a=ease((lt-0.2-k*0.35)/0.3)
+        if a<=0: continue
+        y=cy-200+k*130; d.rounded_rectangle([cx-230,y-50,cx+230,y+50],20,fill=WH)
+        d.text((cx-200,y),f"Dar 5 estrellas #{k+1}",font=F(FB,34),fill=INK,anchor="lm"); check(d,cx+180,y,26)
+    if lt>1.3:
+        a=back((lt-1.3)/0.4); ctext(d,cx,cy+290,"+$10 pagados",F(FBL,int(64*min(a,1.05))),acc)
+        ctext(d,cx,cy+370,"(para que confíes)",F(FB,36),WH)
+def tj_deposito(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,950; phone(d,cx,cy,560,860,acc)
+    ctext(d,cx,cy-300,"Para cobrar tus $900",F(FB,42),WH); ctext(d,cx,cy-230,"primero deposita:",F(FB,42),WH)
+    a=back((lt-0.3)/0.4); ctext(d,cx,cy-80,"$500",F(FBL,int(150*min(max(a,0.01),1.05))),RED)
+    if lt>1.2: stamp(d,cx,cy+200,"¡ES ESTAFA!",(lt-1.2)/0.3,RED,56)
+def tj_accion(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); alertas(d,lt,[("FTC","\"Nunca pagues para que te paguen\""),("TU ACCIÓN","Bloquea y borra el mensaje")])
+SCENES.update({"tj_sms":tj_sms,"tj_tareas":tj_tareas,"tj_deposito":tj_deposito,"tj_accion":tj_accion})

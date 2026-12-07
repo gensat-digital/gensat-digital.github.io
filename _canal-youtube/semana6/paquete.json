@@ -1,0 +1,32 @@
+{
+"tag": "DINERO EN USA · EN ESPAÑOL",
+"handle": "@PlataClaraUSA1",
+"accent": [
+46,
+204,
+113
+],
+"tail": 0.3,
+"scenes": [
+{
+"say": "Te llega este mensaje: tu paquete no se pudo entregar, toca el link para actualizar tu dirección.",
+"text": "¿Te llegó este mensaje?",
+"visual": "pk_sms"
+},
+{
+"say": "El link te lleva a una página falsa, que te pide tu tarjeta.",
+"text": "La página falsa",
+"visual": "pk_web"
+},
+{
+"say": "Es una estafa. El Servicio Postal no te manda links si tú no pediste el rastreo.",
+"text": "Es estafa",
+"visual": "pk_alerta"
+},
+{
+"say": "No toques el link: bórralo, y revisa tu rastreo en la página oficial. Porque mañana...",
+"text": "Tu única acción",
+"visual": "pk_accion"
+}
+]
+}

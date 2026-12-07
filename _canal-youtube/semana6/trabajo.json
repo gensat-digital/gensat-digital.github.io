@@ -1,0 +1,32 @@
+{
+"tag": "DINERO EN USA · EN ESPAÑOL",
+"handle": "@PlataClaraUSA1",
+"accent": [
+46,
+204,
+113
+],
+"tail": 0.3,
+"scenes": [
+{
+"say": "Te llega este mensaje: puedes ganar trescientos dólares al día, desde tu casa.",
+"text": "¿Te llegó este mensaje?",
+"visual": "tj_sms"
+},
+{
+"say": "Te dan tareas fáciles, y hasta te pagan unos dólares para que confíes.",
+"text": "El anzuelo",
+"visual": "tj_tareas"
+},
+{
+"say": "Luego, para cobrar, te piden depositar tu propio dinero. Y lo pierdes.",
+"text": "La trampa",
+"visual": "tj_deposito"
+},
+{
+"say": "La FTC lo dice: nunca pagues para que te paguen. Bloquea y borra. Porque mañana...",
+"text": "Tu única acción",
+"visual": "tj_accion"
+}
+]
+}
