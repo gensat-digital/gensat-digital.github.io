@@ -681,7 +681,7 @@ def fe_accion(im,lt,t,acc):
     if lt>1.0: stamp(d,cx,cy+320,"CUELGA PRIMERO",(lt-1.0)/0.3,acc,46)
 SCENES.update({"fe_llamada":fe_llamada,"fe_voz":fe_voz,"fe_alerta":fe_alerta,"fe_accion":fe_accion})
 def wn_sms(im,lt,t,acc):
-    d=ImageDraw.Draw(im,"RGBA"); sms_phone(d,lt,t,acc,["Hola, ¿eres Ana?","¿Cuándo tomamos","un café?"],"Responder")
+    d=ImageDraw.Draw(im,"RGBA"); sms_phone(d,lt,t,acc,["Hola, ¿eres Ana?","¿Cuándo nos","vemos?"],"Responder")
 def wn_chat(im,lt,t,acc):
     d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,1000; phone(d,cx,cy,580,900,acc)
     msgs=[(1,"Perdón, número equivocado"),(0,"¡Qué amable eres!"),(0,"¿Seamos amigos?"),(0,"Yo gano mucho invirtiendo")]

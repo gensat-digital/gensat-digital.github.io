@@ -1,6 +1,32 @@
-{"tag":"DINERO EN USA · EN ESPAÑOL","handle":"@PlataClaraUSA1","accent":[46,204,113],"tail":0.3,
-"scenes":[
-{"say":"Te llega este mensaje: hola, ¿eres Ana? ¿Cuándo tomamos un café?","text":"¿Te llegó este mensaje?","visual":"wn_sms"},
-{"say":"Si contestas que es número equivocado, te hacen plática, y se vuelven tus amigos.","text":"La falsa amistad","visual":"wn_chat"},
-{"say":"Luego te cuentan que ganan mucho invirtiendo, y te mandan a una página falsa.","text":"La trampa","visual":"wn_inversion"},
-{"say":"La FTC lo dice: no es grosero ignorarlo. No contestes, bloquea y borra. Porque mañana...","text":"Tu única acción","visual":"wn_accion"}]}
+{
+"tag": "DINERO EN USA · EN ESPAÑOL",
+"handle": "@PlataClaraUSA1",
+"accent": [
+46,
+204,
+113
+],
+"tail": 0.3,
+"scenes": [
+{
+"say": "Te llega este mensaje: hola, ¿eres Ana? ¿Cuándo nos vemos?",
+"text": "¿Te llegó este mensaje?",
+"visual": "wn_sms"
+},
+{
+"say": "Si contestas que es número equivocado, te hacen plática, y se vuelven tus amigos.",
+"text": "La falsa amistad",
+"visual": "wn_chat"
+},
+{
+"say": "Luego te cuentan que ganan mucho invirtiendo, y te mandan a una página falsa.",
+"text": "La trampa",
+"visual": "wn_inversion"
+},
+{
+"say": "La FTC lo dice: no es grosero ignorarlo. No contestes, bloquea y borra. Porque mañana...",
+"text": "Tu única acción",
+"visual": "wn_accion"
+}
+]
+}
