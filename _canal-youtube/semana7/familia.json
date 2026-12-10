@@ -1,0 +1,6 @@
+{"tag":"DINERO EN USA · EN ESPAÑOL","handle":"@PlataClaraUSA1","accent":[46,204,113],"tail":0.3,
+"scenes":[
+{"say":"Te llama tu nieto llorando: abuela, estoy en problemas, necesito dinero, y no le digas a nadie.","text":"¿Te llegó esta llamada?","visual":"fe_llamada"},
+{"say":"Pero no es él. Con un audio corto de internet, pueden copiar su voz con inteligencia artificial.","text":"La voz copiada","visual":"fe_voz"},
+{"say":"La FTC lo advierte: no confíes en la voz, y desconfía si te piden secreto.","text":"Es estafa","visual":"fe_alerta"},
+{"say":"Cuelga, y llámalo tú al número que ya conoces. Porque mañana...","text":"Tu única acción","visual":"fe_accion"}]}

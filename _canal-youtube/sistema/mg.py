@@ -655,3 +655,49 @@ def tj_deposito(im,lt,t,acc):
 def tj_accion(im,lt,t,acc):
     d=ImageDraw.Draw(im,"RGBA"); alertas(d,lt,[("FTC","\"Nunca pagues para que te paguen\""),("TU ACCIÓN","Bloquea y borra el mensaje")])
 SCENES.update({"tj_sms":tj_sms,"tj_tareas":tj_tareas,"tj_deposito":tj_deposito,"tj_accion":tj_accion})
+# ---- semana 7: emergencia familiar con voz clonada (fe) y "número equivocado" (wn) ----
+def fe_llamada(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,1000; phone(d,cx,cy,540,880,acc)
+    ctext(d,cx,cy-300,"Llamada entrante",F(FB,40),GR); ctext(d,cx,cy-225,"Tu NIETO",F(FBL,64),WH)
+    r=70+8*math.sin(t*8); d.ellipse([cx-r,cy-60-r,cx+r,cy-60+r],fill=acc)
+    for k in range(3):
+        ph=(t*1.2+k/3)%1; rr=80+90*ph; d.ellipse([cx-rr,cy-60-rr,cx+rr,cy-60+rr],outline=acc+(int(200*(1-ph)),),width=5)
+    d.rounded_rectangle([cx-250,cy+90,cx+250,cy+330],30,fill=WH,outline=INK,width=5)
+    for j,l in enumerate(["\"¡Abuela, estoy en","problemas! No le","digas a nadie.\""]): ctext(d,cx,cy+145+j*68,l,F(FBL,40),INK)
+def fe_voz(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx=540
+    ctext(d,cx,760,"Un audio corto",F(FB,52),WH); ctext(d,cx,830,"de internet...",F(FB,52),WH)
+    for k in range(24):
+        h=40+60*abs(math.sin(t*6+k*0.7)); x=170+k*31; d.rounded_rectangle([x,1000-h,x+18,1000+h],8,fill=acc if k%2 else (120,200,255))
+    if lt>0.8: a=back((lt-0.8)/0.4); ctext(d,cx,1210,"= SU VOZ COPIADA",F(FBL,int(64*min(a,1.05))),RED)
+    if lt>1.4: stamp(d,cx,1390,"CON INTELIGENCIA ARTIFICIAL",(lt-1.4)/0.3,RED,40)
+def fe_alerta(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); alertas(d,lt,[("FTC","\"No confíes en la voz\""),("SEÑAL DE ESTAFA","Te piden que sea secreto")])
+def fe_accion(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,950; phone(d,cx,cy,520,820,acc)
+    a=ease((lt-0.2)/0.5); r=70; d.ellipse([cx-r,cy-200-r,cx+r,cy-200+r],fill=RED if a<0.9 else acc)
+    ctext(d,cx,cy-200,"COLGAR" if a<0.9 else "LLAMAR",F(FBL,34),WH)
+    ctext(d,cx,cy+0,"Llámalo TÚ",F(FBL,60),WH); ctext(d,cx,cy+80,"al número que",F(FB,40),WH); ctext(d,cx,cy+135,"ya conoces",F(FBL,44),acc)
+    if lt>1.0: stamp(d,cx,cy+320,"CUELGA PRIMERO",(lt-1.0)/0.3,acc,46)
+SCENES.update({"fe_llamada":fe_llamada,"fe_voz":fe_voz,"fe_alerta":fe_alerta,"fe_accion":fe_accion})
+def wn_sms(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); sms_phone(d,lt,t,acc,["Hola, ¿eres Ana?","¿Cuándo tomamos","un café?"],"Responder")
+def wn_chat(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,1000; phone(d,cx,cy,580,900,acc)
+    msgs=[(1,"Perdón, número equivocado"),(0,"¡Qué amable eres!"),(0,"¿Seamos amigos?"),(0,"Yo gano mucho invirtiendo")]
+    for k,(me,txt) in enumerate(msgs):
+        a=ease((lt-0.1-k*0.45)/0.3)
+        if a<=0: continue
+        y=cy-300+k*140; w=F(FB,32).getlength(txt)+50
+        x0=cx+250-w if me else cx-250
+        d.rounded_rectangle([x0,y,x0+w,y+90],26,fill=(acc if me else WH)+(int(255*a),))
+        d.text((x0+25,y+45),txt,font=F(FB,32),fill=INK,anchor="lm")
+def wn_inversion(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); browser(d,110,620,970,1260,"inversion-ejemplo.xyz",RED)
+    ctext(d,540,760,"Tu ganancia: +300%",F(FBL,54),(30,140,80))
+    pts=[(200+k*68,1120-int(300*ease((lt-0.2)/1.0)*(k/9)**2)-12*math.sin(k)) for k in range(10)]
+    d.line(pts,fill=(30,140,80),width=10)
+    if lt>1.3: stamp(d,540,1400,"PÁGINA FALSA",(lt-1.3)/0.3,RED,56)
+def wn_accion(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); alertas(d,lt,[("FTC","\"No es grosero ignorarlo\""),("TU ACCIÓN","No contestes: bloquea y borra")])
+SCENES.update({"wn_sms":wn_sms,"wn_chat":wn_chat,"wn_inversion":wn_inversion,"wn_accion":wn_accion})
