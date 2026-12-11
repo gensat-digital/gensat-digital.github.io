@@ -1,0 +1,43 @@
+{
+"tag": "DINERO EN USA · EN ESPAÑOL",
+"handle": "@PlataClaraUSA1",
+"accent": [
+46,
+204,
+113
+],
+"tail": 0.3,
+"scenes": [
+{
+"say": "Dieciséis mil millones de dólares perdidos por estafas en Estados Unidos, solo en 2025.",
+"num": "$16",
+"count": true,
+"size": 76,
+"text": "MIL MILLONES perdidos por estafas en 2025"
+},
+{
+"say": "Uno: inversiones falsas, casi ocho mil millones.",
+"num": "1",
+"size": 80,
+"text": "Inversiones falsas: $7,900 millones"
+},
+{
+"say": "Dos: falsos bancos y falso gobierno, tres mil quinientos millones.",
+"num": "2",
+"size": 76,
+"text": "Falsos bancos y falso gobierno: $3,500 millones"
+},
+{
+"say": "Tres: muchas empiezan en redes sociales.",
+"num": "3",
+"size": 80,
+"text": "Muchas empiezan en redes sociales"
+},
+{
+"say": "Nunca inviertas por un anuncio, o por un desconocido. Porque...",
+"size": 80,
+"text": "Nunca inviertas por un anuncio o un desconocido"
+}
+],
+"frame0": true
+}

@@ -109,6 +109,7 @@ for n in range(N):
     d.rectangle([0,0,int(W*t/total),12],fill=ACC)
     d.text((70,110),spec["tag"],font=f(R,40),fill=GR)
     y=300
+    F0=spec.get("frame0",False) and sc is spec["scenes"][0]   # gancho completo desde el fotograma 0
     if sc.get("visual"):
         mg.SCENES[sc["visual"]](im,lt,t,ACC); d=ImageDraw.Draw(im,"RGBA")
         if sc.get("num"):
@@ -122,12 +123,13 @@ for n in range(N):
     if sc_draw and sc.get("num"):
         a=back(lt/0.45); base=250
         txt=countup(sc["num"],lt/1.0) if sc.get("count") else sc["num"]
+        if F0: a=1.0+0.04*__import__("math").sin(t*8); txt=sc["num"]
         while d.textlength(sc["num"],font=f(B,base))>W-140: base-=10
         fn=f(B,max(10,base*(0.5+0.5*a))); d.text((70,y+int((1-min(a,1))*30)),txt,font=fn,fill=ACC); y+=int(base*1.25)
     if sc_draw and sc.get("text"):
         fn=f(B,sc.get("size",76))
         for li,l in enumerate(wrap(d,sc["text"],fn,W-140)):
-            a=ease((lt-li*0.1)/0.35); d.text((70,y+int((1-a)*30)),l,font=fn,fill=mix(BG,WH,a)); y+=int(fn.size*1.18)
+            a=1.0 if F0 else ease((lt-li*0.1)/0.35); d.text((70,y+int((1-a)*30)),l,font=fn,fill=mix(BG,WH,a)); y+=int(fn.size*1.18)
     if sc_draw and sc.get("options"):
         y+=20
         for k,o in enumerate(sc["options"]):

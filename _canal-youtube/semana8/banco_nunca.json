@@ -1,0 +1,42 @@
+{
+"tag": "DINERO EN USA · EN ESPAÑOL",
+"handle": "@PlataClaraUSA1",
+"accent": [
+46,
+204,
+113
+],
+"tail": 0.3,
+"scenes": [
+{
+"say": "Tres cosas que tu banco nunca te va a pedir. Si te las piden, es estafa.",
+"num": "3",
+"size": 80,
+"text": "cosas que tu banco NUNCA te pide"
+},
+{
+"say": "Uno: el código de verificación que te llegó por mensaje.",
+"num": "1",
+"size": 80,
+"text": "El código que te llegó por mensaje"
+},
+{
+"say": "Dos: que muevas tu dinero a una cuenta segura, para protegerlo.",
+"num": "2",
+"size": 80,
+"text": "Que muevas tu dinero a una \"cuenta segura\""
+},
+{
+"say": "Tres: tu contraseña, o tu PIN.",
+"num": "3",
+"size": 90,
+"text": "Tu contraseña o tu PIN"
+},
+{
+"say": "Tu acción: cuelga, y llama tú al número que está atrás de tu tarjeta. Porque...",
+"size": 80,
+"text": "Cuelga y llama al número de atrás de tu tarjeta"
+}
+],
+"frame0": true
+}
