@@ -1,0 +1,4 @@
+{"hook":{"emoji":"🌙📋","title":"¿Tu equipo sabe qué hacer <span class='g'>mañana</span>?","note1":"Grupo: 47 mensajes","note2":"¿quién va? 🤔","qT":"@mañana"},
+ "problem":{"t":"@si","title":"Todo por WhatsApp…","items":[{"label":"👀 No lo leyó","lines":["✓ enviado","sin leer","…"],"t":"@leyó"},{"label":"🤦 Lo olvidó","lines":["“¿era hoy?”","“no lo vi”","…"],"t":"@olvidó"}],"verdict":{"text":"El lunes empieza tarde ⏰","t":"@tarde"}},
+ "solution":{"t":"@con","title":"Con <span style='color:#f5b83d'>GENSAT</span>, cada quien ve sus tareas","panel":"Tareas · lunes","cards":[{"label":"Carlos · Obra Norte","value":"✅","t":"@persona"},{"label":"Ana · Entregas","value":"🚚","t":"@tareas"},{"label":"Luis · Cotizar","value":"⏳","t":"@terminó"}],"bars":[30,45,60,70,85,95],"chartT":"@terminó"},
+ "cta":{"t":"@escríbeme","button":"Escríbeme por WhatsApp"}}

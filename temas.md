@@ -15,6 +15,8 @@
 | 2026-11-26 | 7:30 AM | Día de Acción de Gracias: gracias al negocio latino | reels/2026-11-26-am-gracias.mp4 | (no salió: límite de Metricool)
 | 2026-11-26 | 6:30 PM | 10 cotizaciones, ¿a cuántas les diste seguimiento? | reels/2026-11-26-pm-cotizaciones.mp4 | (no salió por el límite de Metricool; se publicó el 5 de diciembre a las 10:00 AM)
 | 2026-12-05 | 6:30 PM | ¿Sabes quién es tu mejor cliente? | reels/2026-12-05-pm-clientes.mp4 |
+| 2026-12-12 | 7:30 AM | ¿A dónde se fue el dinero? Gastos por categoría | reels/2026-12-06-am-gastos.mp4 |
+| 2026-12-12 | 6:30 PM | ¿Cuánto dinero tienes parado en la bodega? | reels/2026-12-12-pm-parado.mp4 |
 
 Nota: el 21 de noviembre los dos salieron en Facebook a su hora. En Instagram se publicaron de nuevo a las 7:00 PM y a las 8:45 PM, porque con autoPublish:false Instagram no se publica solo.
 

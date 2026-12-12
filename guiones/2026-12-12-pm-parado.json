@@ -1,0 +1,4 @@
+{"hook":{"emoji":"📦💰","title":"¿Cuánto dinero tienes <span class='g'>parado</span>?","note1":"Bodega: 340 piezas","note2":"¿cuál se vende? 🤔","qT":"@bodega"},
+ "problem":{"t":"@productos","title":"Productos que no se venden…","items":[{"label":"📦 Parado","lines":["6 meses","sin vender","ocupa espacio"],"t":"@meses"},{"label":"🛒 Y compras","lines":["más de lo","mismo…","otra vez 😩"],"t":"@comprando"}],"verdict":{"text":"Dinero dormido 💤","t":"@mismo"}},
+ "solution":{"t":"@con","title":"Con <span style='color:#f5b83d'>GENSAT</span>, compras solo lo que se vende","panel":"Rotación de productos","cards":[{"label":"Producto A · se vende","value":"🔥","t":"@productos"},{"label":"Producto B · normal","value":"✅","t":"@mueven"},{"label":"Producto C · parado","value":"💤","t":"@parados"}],"bars":[95,70,50,30,15,5],"chartT":"@compras"},
+ "cta":{"t":"@escríbeme","button":"Escríbeme por WhatsApp"}}
