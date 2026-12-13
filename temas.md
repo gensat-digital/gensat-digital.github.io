@@ -17,6 +17,8 @@
 | 2026-12-05 | 6:30 PM | ¿Sabes quién es tu mejor cliente? | reels/2026-12-05-pm-clientes.mp4 |
 | 2026-12-12 | 7:30 AM | ¿A dónde se fue el dinero? Gastos por categoría | reels/2026-12-06-am-gastos.mp4 |
 | 2026-12-12 | 6:30 PM | ¿Cuánto dinero tienes parado en la bodega? | reels/2026-12-12-pm-parado.mp4 |
+| 2026-12-13 | 7:30 AM | Es domingo y tu negocio sigue vendiendo (página web) | reels/2026-12-13-am-web.mp4 |
+| 2026-12-13 | 6:30 PM | Domingo en la noche: ¿tu equipo sabe qué hacer mañana? | reels/2026-12-13-pm-tareas.mp4 |
 
 Nota: el 21 de noviembre los dos salieron en Facebook a su hora. En Instagram se publicaron de nuevo a las 7:00 PM y a las 8:45 PM, porque con autoPublish:false Instagram no se publica solo.
 

@@ -1,0 +1,4 @@
+{"hook":{"emoji":"🏡📱","title":"Es domingo… y tu negocio <span class='g'>sigue vendiendo</span>","note1":"Domingo 3:00 PM","note2":"cliente buscando 🔍","qT":"@vendiendo"},
+ "problem":{"t":"@mientras","title":"Un cliente te busca en el celular…","items":[{"label":"🔍 Busca","lines":["“plomero cerca”","“salón abierto”","…"],"t":"@busca"},{"label":"❌ No te halla","lines":["sin página","sin precios","sin WhatsApp"],"t":"@encuentra"}],"verdict":{"text":"Se va con otro 😬","t":"@otro"}},
+ "solution":{"t":"@con","title":"Con una página de <span style='color:#f5b83d'>GENSAT</span>, te encuentran","panel":"Tu página · hoy","cards":[{"label":"Visitas hoy","value":"38","t":"@encuentran"},{"label":"Vieron precios","value":"21","t":"@precios"},{"label":"Mensajes WhatsApp","value":"6","t":"@escriben"}],"bars":[30,45,40,60,72,90],"chartT":"@domingo"},
+ "cta":{"t":"@escríbeme","button":"Escríbeme por WhatsApp"}}
