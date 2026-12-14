@@ -1,0 +1,4 @@
+{"hook":{"emoji":"⏰🤯","title":"Es lunes… ¿por dónde <span class='g'>empiezas</span>?","note1":"Pagar… llamar…","note2":"¿qué era primero? 😵","qT":"@empiezas"},
+ "problem":{"t":"@pagos","title":"Pagos, pedidos, el equipo…","items":[{"label":"💳 Pagos","lines":["luz ¿cuándo?","proveedor ¿?","renta ¿?"],"t":"@pedidos"},{"label":"👥 Equipo","lines":["¿quién va?","¿a dónde?","¿a qué hora?"],"t":"@equipo"}],"verdict":{"text":"Todo en tu cabeza 🤯","t":"@cabeza"}},
+ "solution":{"t":"@con","title":"Con <span style='color:#f5b83d'>GENSAT</span>, tu semana organizada","panel":"Semana · lunes 14","cards":[{"label":"Vence hoy: proveedor","value":"$420","t":"@semana"},{"label":"Faltan: 3 pedidos","value":"📦","t":"@vence"},{"label":"Listo: nómina","value":"✅","t":"@listo"}],"bars":[40,55,62,70,82,95],"chartT":"@listo"},
+ "cta":{"t":"@escríbeme","button":"Escríbeme por WhatsApp"}}

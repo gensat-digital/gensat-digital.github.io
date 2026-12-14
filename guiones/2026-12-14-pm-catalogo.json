@@ -1,0 +1,4 @@
+{"hook":{"emoji":"💬💬","title":"¿Te preguntan <span class='g'>“¿precio?”</span> 50 veces al día?","note1":"“¿precio?” x 50","note2":"otra vez… 😩","qT":"@cincuenta"},
+ "problem":{"t":"@mandas","title":"La misma foto, el mismo mensaje…","items":[{"label":"📷 Foto","lines":["enviada","enviada","enviada…"],"t":"@foto"},{"label":"💬 “$25”","lines":["“$25”","“$25”","“$25”…"],"t":"@mensaje"}],"verdict":{"text":"Se te va el día contestando ⏳","t":"@contestando"}},
+ "solution":{"t":"@un","title":"Con un catálogo de <span style='color:#f5b83d'>GENSAT</span>, compran más rápido","panel":"Catálogo · Mi tienda","cards":[{"label":"Producto A · con foto","value":"$25","t":"@productos"},{"label":"Producto B · con foto","value":"$40","t":"@fotos"},{"label":"Listos para comprar","value":"12","t":"@escriben"}],"bars":[25,40,52,64,78,92],"chartT":"@comprar"},
+ "cta":{"t":"@escríbeme","button":"Escríbeme por WhatsApp"}}

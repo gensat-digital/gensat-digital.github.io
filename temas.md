@@ -19,10 +19,11 @@
 | 2026-12-12 | 6:30 PM | ¿Cuánto dinero tienes parado en la bodega? | reels/2026-12-12-pm-parado.mp4 |
 | 2026-12-13 | 7:30 AM | Es domingo y tu negocio sigue vendiendo (página web) | reels/2026-12-13-am-web.mp4 |
 | 2026-12-13 | 6:30 PM | Domingo en la noche: ¿tu equipo sabe qué hacer mañana? | reels/2026-12-13-pm-tareas.mp4 |
+| 2026-12-14 | 7:30 AM | Es lunes, ¿por dónde empiezas? Semana organizada | reels/2026-12-14-am-semana.mp4 |
+| 2026-12-14 | 6:30 PM | ¿Te preguntan “¿precio?” 50 veces al día? Catálogo digital | reels/2026-12-14-pm-catalogo.mp4 |
 
 Nota: el 21 de noviembre los dos salieron en Facebook a su hora. En Instagram se publicaron de nuevo a las 7:00 PM y a las 8:45 PM, porque con autoPublish:false Instagram no se publica solo.
 
 ## Ideas pendientes
 - Viernes: reporte semanal en 1 clic
-- Lunes: la semana organizada desde el celular
 - (Yeison en cámara, con su voz) "Uno se enoja con Claude…": le pedí editar un video y salía mal porque se me olvidó darle el video original. Lección: si le das a la IA la información correcta, te da buenos resultados. Empieza y termina con la misma frase.
