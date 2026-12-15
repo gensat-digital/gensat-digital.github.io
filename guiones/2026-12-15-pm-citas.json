@@ -1,0 +1,4 @@
+{"hook":{"emoji":"⏰😤","title":"¿El cliente <span class='g'>no llegó</span>?","note1":"Cita 3:00 PM","note2":"3:45… nada 😤","qT":"@llegó"},
+ "problem":{"t":"@una","title":"Una cita perdida…","items":[{"label":"🕒 Esperando","lines":["todo listo","45 min","nadie"],"t":"@cita"},{"label":"💸 Perdiste","lines":["la hora","el trabajo","$60"],"t":"@perdida"}],"verdict":{"text":"Dinero perdido ❌","t":"@dinero"}},
+ "solution":{"t":"@con","title":"Con <span style='color:#f5b83d'>GENSAT</span>, recordatorio automático","panel":"Citas · mañana","cards":[{"label":"Ana · 10:00 AM","value":"✅","t":"@recordatorio"},{"label":"Luis · 1:00 PM","value":"✅","t":"@antes"},{"label":"Sara · 3:00 PM","value":"🔔","t":"@confirman"}],"bars":[50,62,70,78,85,95],"chartT":"@toque"},
+ "cta":{"t":"@escríbeme","button":"Escríbeme por WhatsApp"}}

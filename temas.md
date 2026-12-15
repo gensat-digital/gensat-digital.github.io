@@ -19,8 +19,9 @@
 | 2026-12-12 | 6:30 PM | ¿Cuánto dinero tienes parado en la bodega? | reels/2026-12-12-pm-parado.mp4 |
 | 2026-12-13 | 7:30 AM | Es domingo y tu negocio sigue vendiendo (página web) | reels/2026-12-13-am-web.mp4 |
 | 2026-12-13 | 6:30 PM | Domingo en la noche: ¿tu equipo sabe qué hacer mañana? | reels/2026-12-13-pm-tareas.mp4 |
-| 2026-12-14 | 7:30 AM | Es lunes, ¿por dónde empiezas? Semana organizada | reels/2026-12-14-am-semana.mp4 |
-| 2026-12-14 | 6:30 PM | ¿Te preguntan “¿precio?” 50 veces al día? Catálogo digital | reels/2026-12-14-pm-catalogo.mp4 |
+| (pendiente, para un lunes) | 7:30 AM | Es lunes, ¿por dónde empiezas? Semana organizada | reels/2026-12-14-am-semana.mp4 | (no salió el 14: la sesión se reinició)
+| 2026-12-15 | 7:30 AM | ¿Te preguntan “¿precio?” 50 veces al día? Catálogo digital | reels/2026-12-14-pm-catalogo.mp4 |
+| 2026-12-15 | 6:30 PM | ¿El cliente no llegó? Recordatorio de citas | reels/2026-12-15-pm-citas.mp4 |
 
 Nota: el 21 de noviembre los dos salieron en Facebook a su hora. En Instagram se publicaron de nuevo a las 7:00 PM y a las 8:45 PM, porque con autoPublish:false Instagram no se publica solo.
 
