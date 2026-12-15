@@ -701,3 +701,38 @@ def wn_inversion(im,lt,t,acc):
 def wn_accion(im,lt,t,acc):
     d=ImageDraw.Draw(im,"RGBA"); alertas(d,lt,[("FTC","\"No es grosero ignorarlo\""),("TU ACCIÓN","No contestes: bloquea y borra")])
 SCENES.update({"wn_sms":wn_sms,"wn_chat":wn_chat,"wn_inversion":wn_inversion,"wn_accion":wn_accion})
+# ---- semana 9: "Mamá, perdí mi teléfono" (mh) ----
+def mh_sms(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,1000; phone(d,cx,cy,580,900,acc)
+    ctext(d,cx,cy-360,"Número nuevo",F(FB,36),GR); ctext(d,cx,cy-310,"+1 (555) 010-ejemplo",F(FB,30),GR)
+    msgs=["Mamá, perdí mi teléfono","Este es mi número nuevo","Necesito $800 URGENTE","Te lo devuelvo mañana"]
+    for k,txt in enumerate(msgs):
+        a=ease((lt-0.1-k*0.5)/0.3) if lt<3 else 1
+        if a<=0: continue
+        y=cy-240+k*130; fo=F(FB,34); w=fo.getlength(txt)+50
+        d.rounded_rectangle([cx-250,y,cx-250+w,y+92],26,fill=(WH if k!=2 else (255,225,225))+(int(255*a),))
+        d.text((cx-225,y+46),txt,font=fo,fill=RED if k==2 else INK,anchor="lm")
+def mh_pago(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,1000; phone(d,cx,cy,560,880,acc)
+    ctext(d,cx,cy-320,"App de pagos",F(FB,38),GR)
+    ctext(d,cx,cy-200,"Enviar a: número nuevo",F(FB,34),WH)
+    a=min(1,lt/1.2); ctext(d,cx,cy-60,f"${int(800*ease(a))}",F(FBL,150),acc)
+    pulse=1+0.05*math.sin(t*10)
+    d.rounded_rectangle([cx-200*pulse,cy+120,cx+200*pulse,cy+230],40,fill=acc); ctext(d,cx,cy+175,"ENVIAR",F(FBL,48),INK)
+    if lt>1.6:
+        k=back((lt-1.6)/0.4); r=int(110*min(k,1.05)); d.ellipse([cx-r,cy+330-r,cx+r,cy+330+r],fill=(241,196,15),outline=INK,width=6)
+        ctext(d,cx,cy+330,"ESPERA",F(FBL,int(40*min(k,1.05))),INK)
+def mh_llamada(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,1000; phone(d,cx,cy,540,880,acc)
+    ctext(d,cx,cy-300,"Llamando a",F(FB,40),GR); ctext(d,cx,cy-225,"Mi hija",F(FBL,64),WH)
+    ctext(d,cx,cy-160,"(el número de siempre)",F(FB,32),GR)
+    r=70+8*math.sin(t*8); d.ellipse([cx-r,cy-r,cx+r,cy+r],fill=acc)
+    for k in range(3):
+        ph=(t*1.2+k/3)%1; rr=80+90*ph; d.ellipse([cx-rr,cy-rr,cx+rr,cy+rr],outline=acc+(int(200*(1-ph)),),width=5)
+    if lt>1.2:
+        a=ease((lt-1.2)/0.4); d.rounded_rectangle([cx-250,cy+150,cx+250,cy+330],30,fill=(255,255,255,int(255*a)),outline=INK,width=5)
+        for j,l in enumerate(["\"¡Mamá, mi teléfono","está aquí!\""]): ctext(d,cx,cy+205+j*62,l,F(FBL,40),INK)
+    if lt>2.4: stamp(d,cx,cy+460,"ERA ESTAFA",(lt-2.4)/0.3,RED,56)
+def mh_regla(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); alertas(d,lt,[("FTC","\"Llama tú al número que conoces\""),("SEÑAL DE ESTAFA","Número nuevo + dinero urgente")])
+SCENES.update({"mh_sms":mh_sms,"mh_pago":mh_pago,"mh_llamada":mh_llamada,"mh_regla":mh_regla})

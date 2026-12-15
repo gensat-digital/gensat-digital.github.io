@@ -1,0 +1,44 @@
+{
+"tag": "DINERO EN USA · EN ESPAÑOL",
+"handle": "@PlataClaraUSA1",
+"accent": [
+46,
+204,
+113
+],
+"tail": 0.9,
+"frame0": true,
+"scenes": [
+{
+"say": "Casi pierde ochocientos dólares por este mensaje.",
+"num": "$800",
+"text": "Casi los pierde por contestar ESTE mensaje",
+"sub": "Historia de ejemplo"
+},
+{
+"say": "Mamá, perdí mi teléfono, este es mi número nuevo. Necesito ochocientos dólares.",
+"text": "Un número nuevo",
+"visual": "mh_sms"
+},
+{
+"say": "Ya iba a mandarlos... pero se detuvo.",
+"text": "Casi lo manda",
+"visual": "mh_pago"
+},
+{
+"say": "Llamó a su hija al número de siempre: ¡Mamá, mi teléfono está aquí!",
+"text": "Llamó a su hija",
+"visual": "mh_llamada"
+},
+{
+"say": "La FTC lo dice: llama tú al número que ya conoces.",
+"text": "Tu única acción",
+"visual": "mh_regla"
+},
+{
+"say": "¿Te ha escrito un número así? Cuéntame en los comentarios.",
+"text": "¿Te ha escrito un número así?",
+"size": 92
+}
+]
+}
