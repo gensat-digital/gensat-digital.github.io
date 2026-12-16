@@ -1,0 +1,4 @@
+{"hook":{"emoji":"🎄📦","title":"Llega diciembre… y los pedidos <span class='g'>se duplican</span>","note1":"Pedidos: 12 → 27","note2":"¡¿cómo?! 😱","qT":"@duplican"},
+ "problem":{"t":"@más","title":"Más mensajes, más entregas, más cobros…","items":[{"label":"💬 Mensajes","lines":["+40 al día","sin leer","…"],"t":"@entregas"},{"label":"💵 Cobros","lines":["¿quién pagó?","¿quién falta?","…"],"t":"@cobros"}],"verdict":{"text":"Algo se va a escapar ⚠️","t":"@escapar"}},
+ "solution":{"t":"@con","title":"Con <span style='color:#f5b83d'>GENSAT</span>, todo en un solo lugar","panel":"Diciembre · hoy","cards":[{"label":"Pedidos","value":"27","t":"@pedidos"},{"label":"Entregados","value":"19 ✅","t":"@entregas"},{"label":"Cobros pendientes","value":"$640","t":"@cobros"}],"bars":[30,42,55,70,85,98],"chartT":"@temporada"},
+ "cta":{"t":"@escríbeme","button":"Escríbeme por WhatsApp"}}

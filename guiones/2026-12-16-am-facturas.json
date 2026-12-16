@@ -1,0 +1,4 @@
+{"hook":{"emoji":"🧾✍️","title":"¿Todavía haces tus <span class='g'>facturas</span> a mano?","note1":"Factura #0047","note2":"Total: ¿$1,2…? 😵","qT":"@mano"},
+ "problem":{"t":"@buscas","title":"Formato, datos, cálculos…","items":[{"label":"📄 Formato","lines":["¿dónde estaba?","copiar…","pegar…"],"t":"@formato"},{"label":"🧮 Total","lines":["$340 + $85","+ impuesto","= ¿?"],"t":"@calculas"}],"verdict":{"text":"Un número mal ❌","t":"@equivocas"}},
+ "solution":{"t":"@con","title":"Con <span style='color:#f5b83d'>GENSAT</span>, la factura se arma sola","panel":"Factura #0048","cards":[{"label":"Cliente: Taller Norte","value":"✅","t":"@factura"},{"label":"Total","value":"$425","t":"@datos"},{"label":"PDF enviado","value":"📄","t":"@pdf"}],"bars":[30,45,55,68,80,92],"chartT":"@minuto"},
+ "cta":{"t":"@escríbeme","button":"Escríbeme por WhatsApp"}}
