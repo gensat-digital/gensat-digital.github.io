@@ -23,10 +23,10 @@
 | 2026-12-15 | 7:30 AM | ¿Te preguntan “¿precio?” 50 veces al día? Catálogo digital | reels/2026-12-14-pm-catalogo.mp4 |
 | 2026-12-15 | 6:30 PM | ¿El cliente no llegó? Recordatorio de citas | reels/2026-12-15-pm-citas.mp4 |
 | 2026-12-16 | 7:30 AM | ¿Todavía haces tus facturas a mano? | reels/2026-12-16-am-facturas.mp4 |
-| 2026-12-16 | 6:30 PM | Llega diciembre y los pedidos se duplican | reels/2026-12-16-pm-diciembre.mp4 |
+| 2026-12-18 | 7:30 AM | Llega diciembre y los pedidos se duplican | reels/2026-12-16-pm-diciembre.mp4 | (no salió el 16 ni el 17 por reinicios)
+| 2026-12-18 | 6:30 PM | Es viernes, ¿cómo te fue esta semana? Resumen semanal | reels/2026-12-18-pm-viernes.mp4 |
 
 Nota: el 21 de noviembre los dos salieron en Facebook a su hora. En Instagram se publicaron de nuevo a las 7:00 PM y a las 8:45 PM, porque con autoPublish:false Instagram no se publica solo.
 
 ## Ideas pendientes
-- Viernes: reporte semanal en 1 clic
 - (Yeison en cámara, con su voz) "Uno se enoja con Claude…": le pedí editar un video y salía mal porque se me olvidó darle el video original. Lección: si le das a la IA la información correcta, te da buenos resultados. Empieza y termina con la misma frase.

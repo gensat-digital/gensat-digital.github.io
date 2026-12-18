@@ -1,0 +1,4 @@
+{"hook":{"emoji":"🎉📊","title":"Es viernes… ¿cómo te fue <span class='g'>esta semana</span>?","note1":"Ventas: ¿$?","note2":"Ganancia: ¿? 🤔","qT":"@semana"},
+ "problem":{"t":"@si","title":"Sumar ventas, gastos y cobros…","items":[{"label":"🧾 Ventas","lines":["lun $210","mié $180","vie ¿?"],"t":"@ventas"},{"label":"💸 Gastos","lines":["gasolina","material","¿cuánto?"],"t":"@gastos"}],"verdict":{"text":"El fin de semana empieza tarde ⏰","t":"@tarde"}},
+ "solution":{"t":"@con","title":"Con <span style='color:#f5b83d'>GENSAT</span>, tu semana en un toque","panel":"Resumen · esta semana","cards":[{"label":"Vendiste","value":"$2,140","t":"@vendiste"},{"label":"Gastaste","value":"$860","t":"@gastaste"},{"label":"Ganaste","value":"$1,280","t":"@ganaste"}],"bars":[35,50,45,62,70,88],"chartT":"@ganaste"},
+ "cta":{"t":"@escríbeme","button":"Escríbeme por WhatsApp"}}
