@@ -25,10 +25,11 @@ for i,sc in enumerate(spec["scenes"]):
     p=f"{work}/s{i}.mp3"; j=f"{work}/s{i}.json"
     if not os.path.exists(p): tts(sc["say"],p)
     if not os.path.exists(j): align(p,sc["say"],j)
-    wv=f"{work}/p{i}.wav"; subprocess.run(["ffmpeg","-y","-loglevel","error","-i",p,"-ar","44100","-ac","1",wv],check=True)
+    wv=f"{work}/p{i}.wav"; R=spec.get("tempo",1.0)
+    subprocess.run(["ffmpeg","-y","-loglevel","error","-i",p]+(["-af",f"atempo={R}"] if R!=1.0 else [])+["-ar","44100","-ac","1",wv],check=True)
     d=dur(wv); sc["t0"]=t0; sc["t1"]=t0+d+GAP
     for w in json.load(open(j))["words"]:
-        if w["text"].strip(): words.append({"w":w["text"].strip(),"s":t0+w["start"],"e":t0+w["end"],"scene":i})
+        if w["text"].strip(): words.append({"w":w["text"].strip(),"s":t0+w["start"]/R,"e":t0+w["end"]/R,"scene":i})
     parts.append(p); t0=sc["t1"]
 spec["scenes"][-1]["t1"]+=TAIL; total=spec["scenes"][-1]["t1"]
 # 2) agrupar subtitulos (max 4 palabras, corta en puntuacion)

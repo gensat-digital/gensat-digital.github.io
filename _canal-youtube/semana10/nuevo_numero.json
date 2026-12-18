@@ -1,0 +1,40 @@
+{
+"tag": "DINERO EN USA · EN ESPAÑOL",
+"handle": "@PlataClaraUSA1",
+"accent": [
+46,
+204,
+113
+],
+"tail": 0.8,
+"frame0": true,
+"tempo": 1.15,
+"scenes": [
+{
+"say": "Casi pierde novecientos dólares por un mensaje que decía: Mami, soy yo.",
+"text": "CASI PIERDE $900 EN UN MINUTO",
+"size": 110,
+"sub": "Historia de ejemplo"
+},
+{
+"say": "Le escribieron de un número desconocido: Perdí mi teléfono, este es mi nuevo número. Necesito ayuda, pero no le digas a nadie.",
+"text": "“ESTE ES MI NUEVO NÚMERO”",
+"visual": "nn_sms"
+},
+{
+"say": "Así trabaja esta estafa: te apuran, te piden secreto y dinero rápido. Hoy incluso pueden imitar la voz de tu familia.",
+"text": "LA URGENCIA ES LA TRAMPA",
+"visual": "nn_urgencia"
+},
+{
+"say": "El consejo es simple: no envíes nada. Llama tú a tu hijo al número de siempre, el que ya tienes guardado.",
+"text": "CUELGA Y LLAMA TÚ",
+"visual": "nn_llamada"
+},
+{
+"say": "Verificar toma un minuto; recuperar el dinero puede ser muy difícil. ¡Suscríbete, dale like, comparte y comenta qué estafa quieres que expliquemos en el próximo video!",
+"text": "¿TE HAN ESCRITO DE UN “NUEVO NÚMERO”?",
+"visual": "nn_cierre"
+}
+]
+}

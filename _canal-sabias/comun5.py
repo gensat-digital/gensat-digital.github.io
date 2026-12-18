@@ -23,18 +23,20 @@ def arrow(d,x0,y0,x1,y1,col,w=14):
 def blobs(d,pts,col,ow=8):
     for x,y,r in pts: d.ellipse([x-r-ow,y-r-ow,x+r+ow,y+r+ow],fill=OUT)
     for x,y,r in pts: d.ellipse([x-r,y-r,x+r,y+r],fill=col)
-def end_card(bg,num,t,tl):
+def end_card(bg,num,t,tl,q=("¿Qué animal quieres","para el próximo video?")):
     im=bg.copy(); d=ImageDraw.Draw(im,"RGBA")
-    label(d,f"Animal del día {num}",540,170,44); cta(d,t,tl,4)
-    a=pop_in(t,tl.wt("animal",4)-0.3,0.4,1.0)
+    label(d,f"Animal del día {num}",540,170,44); c=tl.n-1; cta(d,t,tl,c)
+    a=pop_in(t,tl.wt("animal",c)-0.3,0.4,1.0)
     if a>0:
         d.rounded_rectangle([70,1000,1010,1330],60,fill=(40,30,80,150))
-        fit(d,"¿Qué animal quieres",540,1100,int(80*a)); fit(d,"para el próximo video?",540,1220,int(80*a),fill=GOLD)
+        fit(d,q[0],540,1100,int(80*a)); fit(d,q[1],540,1220,int(80*a),fill=GOLD)
     return im,d
-def run(tl,draw,fx,out,bg=None,num=""):
+def run(tl,draw,fx,out,bg=None,num="",q=None,cta_last=None):
     os.makedirs("frames",exist_ok=True); N=int(tl.TOTAL*FPS)
-    if tl.n>4: fx=fx+[(tl.SC[4][0]-0.2,"whoosh",0.4)]+[(tl.wt(k,4),"pop",0.5) for k in ("suscr","like","comparte","comenta")]
+    if cta_last is None: cta_last=tl.n>4
+    c=tl.n-1
+    if cta_last: fx=fx+[(tl.SC[c][0]-0.2,"whoosh",0.4)]+[(tl.wt(k,c),"pop",0.5) for k in ("suscr","like","comparte","comenta")]
     for n in range(N):
-        t=n/FPS; i,lt=tl.at(t); im,d=end_card(bg,num,t,tl) if i>=4 else draw(t,i,lt); subs(d,t,tl)
+        t=n/FPS; i,lt=tl.at(t); im,d=(end_card(bg,num,t,tl,q) if q else end_card(bg,num,t,tl)) if (cta_last and i>=c) else draw(t,i,lt); subs(d,t,tl)
         finish(im,t,i,lt).convert("RGB").save(f"frames/{n:05d}.jpg",quality=92)
     build_audio_video(tl,fx,out); print("ok",out,round(tl.TOTAL,1))

@@ -736,3 +736,49 @@ def mh_llamada(im,lt,t,acc):
 def mh_regla(im,lt,t,acc):
     d=ImageDraw.Draw(im,"RGBA"); alertas(d,lt,[("FTC","\"Llama tú al número que conoces\""),("SEÑAL DE ESTAFA","Número nuevo + dinero urgente")])
 SCENES.update({"mh_sms":mh_sms,"mh_pago":mh_pago,"mh_llamada":mh_llamada,"mh_regla":mh_regla})
+
+# ---- semana 10: «Mami, este es mi nuevo número» (nn), guion de Dorian ----
+def nn_sms(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,1000; phone(d,cx,cy,600,900,acc)
+    ctext(d,cx,cy-360,"Número desconocido",F(FB,36),GR); ctext(d,cx,cy-310,"+1 (555) 010-ejemplo",F(FB,30),GR)
+    msgs=["Mami, soy yo","Perdí mi teléfono","Este es mi nuevo número","Necesito ayuda...","...pero no le digas a nadie"]
+    for k,txt in enumerate(msgs):
+        a=ease((lt-0.1-k*0.55)/0.3)
+        if a<=0: continue
+        y=cy-250+k*118; fo=F(FB,34); w=fo.getlength(txt)+50
+        bad=k==4
+        d.rounded_rectangle([cx-260,y,cx-260+w,y+88],26,fill=((255,225,225) if bad else WH)+(int(255*a),))
+        d.text((cx-235,y+44),txt,font=fo,fill=RED if bad else INK,anchor="lm")
+def nn_urgencia(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,900
+    r=170; d.ellipse([cx-r,cy-r,cx+r,cy+r],fill=WH,outline=RED,width=12)
+    for k in range(12):
+        a=k*math.pi/6; d.line([(cx+150*math.cos(a),cy+150*math.sin(a)),(cx+130*math.cos(a),cy+130*math.sin(a))],fill=INK,width=6)
+    a=t*4; d.line([(cx,cy),(cx+120*math.sin(a),cy-120*math.cos(a))],fill=RED,width=10); d.ellipse([cx-14,cy-14,cx+14,cy+14],fill=INK)
+    if lt>0.5:
+        k=back((lt-0.5)/0.4); s=min(k,1.05)
+        d.rounded_rectangle([cx-360*s,cy+230,cx+360*s,cy+330],30,fill=WH); ctext(d,cx,cy+280,"Mándame $900 por la app YA",F(FBL,int(40*s)),INK)
+    for k,txt in enumerate(["PRISA","SECRETO","DINERO RÁPIDO"]):
+        if lt>1.0+k*0.5: stamp(d,cx,cy+420+k*110,txt,(lt-1.0-k*0.5)/0.3,RED,48)
+def nn_llamada(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA"); cx,cy=540,1000; phone(d,cx,cy,560,900,acc)
+    a=ease((lt-0.2)/0.5)
+    if lt<1.3:
+        ctext(d,cx,cy-280,"Número nuevo",F(FBL,52),WH); r=70; d.ellipse([cx-r,cy-60-r,cx+r,cy-60+r],fill=RED); ctext(d,cx,cy-60,"COLGAR",F(FBL,30),WH)
+        if lt>0.7: strike(d,cx-200,cy-280,cx+200,(lt-0.7)/0.4)
+    else:
+        ctext(d,cx,cy-300,"Llamando a",F(FB,40),GR); ctext(d,cx,cy-225,"Mi hijo",F(FBL,64),WH); ctext(d,cx,cy-160,"(contacto guardado)",F(FB,32),GR)
+        r=70+8*math.sin(t*8); d.ellipse([cx-r,cy-r,cx+r,cy+r],fill=acc)
+        for k in range(3):
+            ph=(t*1.2+k/3)%1; rr=80+90*ph; d.ellipse([cx-rr,cy-rr,cx+rr,cy+rr],outline=acc+(int(200*(1-ph)),),width=5)
+        if lt>2.0: stamp(d,cx,cy+300,"NO ENVÍES NADA",(lt-2.0)/0.3,acc,50)
+def nn_cierre(im,lt,t,acc):
+    d=ImageDraw.Draw(im,"RGBA")
+    items=["Suscríbete","Dale like","Comparte","Comenta"]
+    for k,txt in enumerate(items):
+        a=back((lt-1.5-k*0.45)/0.35)
+        if a<=0.02: continue
+        s=min(a,1.05); y=820+k*150
+        d.rounded_rectangle([540-300*s,y-55*s,540+300*s,y+55*s],40,fill=acc if k==3 else CARD2,outline=acc,width=5)
+        ctext(d,540,y,txt,F(FBL,int(54*s)),INK if k==3 else WH)
+SCENES.update({"nn_sms":nn_sms,"nn_urgencia":nn_urgencia,"nn_llamada":nn_llamada,"nn_cierre":nn_cierre})
