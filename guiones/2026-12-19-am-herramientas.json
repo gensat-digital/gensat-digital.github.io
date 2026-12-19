@@ -1,0 +1,4 @@
+{"hook":{"emoji":"🔧❓","title":"¿Quién tiene el <span class='g'>taladro</span>?","note1":"Taladro: ¿?","note2":"Escalera: ¿? 🤔","qT":"@escalera"},
+ "problem":{"t":"@cada","title":"Cada semana se pierde algo…","items":[{"label":"🔨 Perdido","lines":["taladro","escalera","nivel"],"t":"@pierde"},{"label":"🛒 Otra vez","lines":["comprar…","$180","$95"],"t":"@vuelves"}],"verdict":{"text":"Lo vuelves a comprar 💸","t":"@comprar"}},
+ "solution":{"t":"@con","title":"Con <span style='color:#f5b83d'>GENSAT</span>, cada herramienta ubicada","panel":"Herramientas · hoy","cards":[{"label":"Taladro · Carlos","value":"📍","t":"@herramienta"},{"label":"Escalera · bodega","value":"📍","t":"@persona"},{"label":"Nivel · Obra Sur","value":"📍","t":"@obra"}],"bars":[40,55,62,70,80,92],"chartT":"@celular"},
+ "cta":{"t":"@escríbeme","button":"Escríbeme por WhatsApp"}}

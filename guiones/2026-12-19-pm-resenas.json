@@ -1,0 +1,4 @@
+{"hook":{"emoji":"⭐❓","title":"Clientes felices… pero <span class='g'>cero reseñas</span>","note1":"Trabajos: 48","note2":"Reseñas: 2 😬","qT":"@reseña"},
+ "problem":{"t":"@y","title":"Alguien busca tu servicio…","items":[{"label":"🔍 Busca","lines":["“pintor cerca”","“plomero”","…"],"t":"@busca"},{"label":"☆ Cero","lines":["sin reseñas","sin fotos","…"],"t":"@cero"}],"verdict":{"text":"Escoge a otro 😬","t":"@escoge"}},
+ "solution":{"t":"@con","title":"Con <span style='color:#f5b83d'>GENSAT</span>, más reseñas en automático","panel":"Reseñas · este mes","cards":[{"label":"Mensaje enviado","value":"✅","t":"@trabajo"},{"label":"Nuevas reseñas","value":"12 ⭐","t":"@enlace"},{"label":"Promedio","value":"4.9","t":"@reseña"}],"bars":[20,35,50,64,80,95],"chartT":"@toque"},
+ "cta":{"t":"@escríbeme","button":"Escríbeme por WhatsApp"}}

@@ -24,7 +24,9 @@
 | 2026-12-15 | 6:30 PM | ¿El cliente no llegó? Recordatorio de citas | reels/2026-12-15-pm-citas.mp4 |
 | 2026-12-16 | 7:30 AM | ¿Todavía haces tus facturas a mano? | reels/2026-12-16-am-facturas.mp4 |
 | 2026-12-18 | 7:30 AM | Llega diciembre y los pedidos se duplican | reels/2026-12-16-pm-diciembre.mp4 | (no salió el 16 ni el 17 por reinicios)
-| 2026-12-18 | 6:30 PM | Es viernes, ¿cómo te fue esta semana? Resumen semanal | reels/2026-12-18-pm-viernes.mp4 |
+| (pendiente, para un viernes) | 6:30 PM | Es viernes, ¿cómo te fue esta semana? Resumen semanal | reels/2026-12-18-pm-viernes.mp4 | (no salió el 18: la sesión se reinició)
+| 2026-12-19 | 7:30 AM | ¿Quién tiene el taladro? Herramientas ubicadas | reels/2026-12-19-am-herramientas.mp4 |
+| 2026-12-19 | 6:30 PM | Clientes felices pero cero reseñas | reels/2026-12-19-pm-resenas.mp4 |
 
 Nota: el 21 de noviembre los dos salieron en Facebook a su hora. En Instagram se publicaron de nuevo a las 7:00 PM y a las 8:45 PM, porque con autoPublish:false Instagram no se publica solo.
 
